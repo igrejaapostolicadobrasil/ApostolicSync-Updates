@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+releases/android/*
+releases/windows/*
+!releases/android/.gitkeep
+!releases/windows/.gitkeep
