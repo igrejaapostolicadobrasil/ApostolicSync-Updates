@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f1117">
+  <title>Downloads | ApostolicSync</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #0f1117;
+      color: #f1f3f5;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 850px;
+      margin: auto;
+    }
+
+    header {
+      margin-bottom: 35px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 8px;
+      font-size: 34px;
+    }
+
+    header p, .muted {
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    .release {
+      padding: 22px;
+      margin-bottom: 18px;
+      border: 1px solid #303642;
+      border-radius: 12px;
+      background: #171b24;
+    }
+
+    .release h2 {
+      margin: 0 0 8px;
+      font-size: 21px;
+    }
+
+    .description {
+      color: #b9c0cc;
+      white-space: pre-wrap;
+      line-height: 1.6;
+    }
+
+    .assets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .download {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: #50c878;
+      color: #101710;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .download:hover {
+      background: #70df96;
+    }
+
+    .asset-info {
+      margin-top: 7px;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    #status {
+      padding: 25px;
+      text-align: center;
+      color: #9ca3af;
+    }
+
+    footer {
+      margin-top: 45px;
+      color: #747d8c;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    a {
+      color: #50c878;
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <header>
+    <h1>ApostolicSync</h1>
+    <p>Central oficial de downloads e atualizações.</p>
+  </header>
+
+  <section id="releases">
+    <div id="status">Consultando versões disponíveis...</div>
+  </section>
+
+  <footer>
+    ApostolicSync — Distribuição oficial
+    <br><br>
+    <a href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases">
+      Histórico de versões no GitHub
+    </a>
+  </footer>
+</main>
+
+<script>
+const API =
+  "https://api.github.com/repos/igrejaapostolicadobrasil/ApostolicSync-Updates/releases";
+
+const container = document.getElementById("releases");
+const statusElement = document.getElementById("status");
+
+function formatSize(bytes) {
+  if (bytes >= 1024 * 1024) {
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  return (bytes / 1024).toFixed(0) + " KB";
+}
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+
+  return element;
+}
+
+function createAsset(asset) {
+  const wrapper = document.createElement("div");
+
+  const link = createElement(
+    "a",
+    "download",
+    "Baixar " + asset.name
+  );
+
+  link.href = asset.browser_download_url;
+  link.rel = "noopener noreferrer";
+
+  const info = createElement(
+    "div",
+    "asset-info",
+    formatSize(asset.size)
+  );
+
+  wrapper.append(link, info);
+  return wrapper;
+}
+
+async function loadReleases() {
+  try {
+    const response = await fetch(API, {
+      headers: {
+        Accept: "application/vnd.github+json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error("Não foi possível consultar o GitHub.");
+    }
+
+    const releases = await response.json();
+
+    const officialReleases = releases.filter(release =>
+      !release.draft &&
+      !release.prerelease &&
+      release.assets.some(asset =>
+        /\.(apk|exe)$/i.test(asset.name)
+      )
+    );
+
+    container.replaceChildren();
+
+    if (officialReleases.length === 0) {
+      statusElement.textContent =
+        "Ainda não existem versões oficiais disponíveis para download.";
+
+      container.appendChild(statusElement);
+      return;
+    }
+
+    officialReleases.forEach(release => {
+      const card = createElement("article", "release");
+
+      const title = createElement(
+        "h2",
+        "",
+        "ApostolicSync " + release.tag_name
+      );
+
+      const date = createElement(
+        "p",
+        "muted",
+        "Publicado em: " +
+        new Date(release.published_at).toLocaleDateString("pt-BR")
+      );
+
+      const description = createElement(
+        "div",
+        "description",
+        release.body || "Atualização do ApostolicSync."
+      );
+
+      const assetsContainer = createElement("div", "assets");
+
+      release.assets
+        .filter(asset => /\.(apk|exe)$/i.test(asset.name))
+        .forEach(asset => {
+          assetsContainer.appendChild(createAsset(asset));
+        });
+
+      card.append(title, date, description, assetsContainer);
+      container.appendChild(card);
+    });
+
+  } catch (error) {
+    statusElement.textContent =
+      "Não foi possível carregar os downloads. Tente novamente mais tarde.";
+
+    container.replaceChildren(statusElement);
+    console.error(error);
+  }
+}
+
+loadReleases();
+</script>
+</body>
+</html>
