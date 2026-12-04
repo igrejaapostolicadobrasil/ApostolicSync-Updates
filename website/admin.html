@@ -7,147 +7,354 @@
     <title>ApostolicSync Updates</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            padding: 30px 16px;
-            background: #0f1117;
-            color: #f1f5f9;
-            font-family: Arial, sans-serif;
-        }
+:root {
+    --green: #50c878;
+    --green-light: #70df96;
+    --muted: #929292;
+    --line: #252525;
+    --panel: #0c0c0c;
+}
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-        }
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: #fff;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
 
-        header {
-            margin-bottom: 30px;
-        }
+.topbar {
+    min-height: 78px;
+    padding: 14px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #1b1b1b;
+}
 
-        h1 {
-            margin-bottom: 5px;
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--green);
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 700;
+}
 
-        .muted {
-            color: #94a3b8;
-        }
+.brand img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+}
 
-        .card {
-            background: #191e29;
-            border: 1px solid #293244;
-            border-radius: 12px;
-            padding: 22px;
-            margin-bottom: 20px;
-        }
+.topbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
-        label {
-            display: block;
-            margin: 16px 0 7px;
-            font-size: 14px;
-            color: #cbd5e1;
-        }
+.topbar nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color .2s ease;
+}
 
-        input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 7px;
-            border: 1px solid #354156;
-            background: #0f1117;
-            color: white;
-            font-size: 15px;
-        }
+.topbar nav a:hover {
+    color: var(--green);
+}
 
-        textarea {
-            min-height: 90px;
-            resize: vertical;
-        }
+.container {
+    width: min(1040px, calc(100% - 40px));
+    margin: 0 auto;
+    padding-bottom: 70px;
+}
 
-        input[type="checkbox"] {
-            width: auto;
-        }
+.hero {
+    text-align: center;
+    padding: 75px 15px 48px;
+}
 
-        .checkbox {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.eyebrow {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid #285d3c;
+    border-radius: 30px;
+    color: var(--green-light);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
 
-        button {
-            border: 0;
-            border-radius: 7px;
-            padding: 13px 18px;
-            margin-top: 18px;
-            background: #50c878;
-            color: #07130b;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.hero h1 {
+    margin: 22px 0 12px;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.15;
+}
 
-        button:disabled {
-            opacity: 0.5;
-            cursor: wait;
-        }
+.hero h1 span {
+    color: var(--green);
+}
 
-        .secondary {
-            background: #293244;
-            color: white;
-        }
+.hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
+}
 
-        .status {
-            margin-top: 15px;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-        }
+#loginCard {
+    max-width: 520px;
+    margin: 0 auto;
+}
 
-        .release {
-            border-top: 1px solid #354156;
-            padding: 15px 0;
-        }
+#dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
 
-        .release:first-child {
-            border-top: 0;
-        }
+#dashboard.hidden {
+    display: none;
+}
 
-        .tag {
-            display: inline-block;
-            padding: 4px 8px;
-            border-radius: 5px;
-            background: #263b30;
-            color: #8ee0aa;
-            font-size: 12px;
-        }
+#dashboard > .card:first-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
 
-        .danger {
-            color: #fca5a5;
-        }
+#dashboard > .card:first-child h2,
+#dashboard > .card:first-child p {
+    margin: 0;
+}
 
-        .hidden {
-            display: none;
-        }
+#dashboard > .card:first-child button {
+    margin-left: auto;
+}
 
-        @media (max-width: 600px) {
-            body {
-                padding: 18px 12px;
-            }
+.card {
+    min-width: 0;
+    padding: 25px;
+    background: linear-gradient(145deg, #101010, #080808);
+    border: 1px solid #292929;
+    border-radius: 16px;
+}
 
-            .card {
-                padding: 16px;
-            }
-        }
-    </style>
+.card h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 20px;
+    color: #fff;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #b5b5b5;
+    font-size: 14px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #292929;
+    border-radius: 9px;
+    outline: none;
+    background: #050505;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    transition: border-color .2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--green);
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    border: 1px solid var(--green);
+    border-radius: 9px;
+    padding: 13px 19px;
+    margin-top: 18px;
+    background: var(--green);
+    color: #07130b;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background .2s ease, border-color .2s ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--green-light);
+    border-color: var(--green-light);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.secondary {
+    background: transparent;
+    border-color: #353535;
+    color: #ddd;
+}
+
+.secondary:hover:not(:disabled) {
+    background: #151515;
+    border-color: var(--green);
+}
+
+.status {
+    margin-top: 15px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.release {
+    padding: 17px 0;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.release:first-child {
+    border-top: 0;
+}
+
+.release a {
+    color: var(--green-light);
+}
+
+.tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #285d3c;
+    border-radius: 30px;
+    background: #0b1b10;
+    color: var(--green-light);
+    font-size: 12px;
+}
+
+.danger {
+    color: #fca5a5;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        padding: 14px 20px;
+    }
+
+    .topbar nav {
+        gap: 15px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .brand img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    #dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    #dashboard > .card:first-child {
+        grid-column: auto;
+    }
+
+    #dashboard > .card:first-child button {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar nav {
+        padding-left: 2px;
+    }
+
+    .card {
+        padding: 19px;
+    }
+}
+</style>
+    <link rel="icon" type="image/png" href="assets/rounded-apostolicsync-icon.png">
+    <link rel="apple-touch-icon" href="assets/rounded-apostolicsync-icon.png">
 </head>
 
 <body>
-<div class="container">
+<header class="topbar">
+    <a class="brand" href="/" aria-label="ApostolicSync - Início">
+        <img src="assets/rounded-apostolicsync-icon.png" alt="">
+        <span>ApostolicSync</span>
+    </a>
 
-    <header>
-        <h1>ApostolicSync Updates</h1>
-        <p class="muted">Painel administrativo de atualizações</p>
-    </header>
+    <nav aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/downloads">Downloads</a>
+    </nav>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <span class="eyebrow">ÁREA ADMINISTRATIVA</span>
+        <h1>Gerencie suas <span>atualizações.</span></h1>
+        <p>Publique e acompanhe as versões do ApostolicSync.</p>
+    </section>
 
     <section id="loginCard" class="card">
         <h2>Acesso administrativo</h2>
