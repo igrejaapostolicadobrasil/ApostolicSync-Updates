@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: apostolicsync-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APOSTOLICSYNC_ADMIN_USERNAME
+        sync: false
+      - key: APOSTOLICSYNC_ADMIN_PASSWORD_HASH
+        sync: false
+      - key: APOSTOLICSYNC_SESSION_SECRET
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_REPOSITORY
+        value: "igrejaapostolicadobrasil/ApostolicSync-Updates"
+      - key: APOSTOLICSYNC_COOKIE_SECURE
+        value: "true"
+
