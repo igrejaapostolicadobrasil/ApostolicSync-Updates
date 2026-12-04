@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/jpeg" href="/assets/apostolicsync_icon.jpg">
   <meta name="description" content="ApostolicSync: sistema de envio e organização de músicas para igrejas.">
   <title>ApostolicSync | Oficial</title>
 
@@ -30,9 +31,21 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
       color: #50c878;
       font-size: 23px;
       font-weight: bold;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid #285d3c;
     }
 
     nav a {
@@ -174,7 +187,7 @@
 <body>
 
 <header>
-  <div class="brand">ApostolicSync</div>
+  <a class="brand" href="/" aria-label="ApostolicSync - Início"><img src="/assets/apostolicsync_icon.jpg" alt=""><span>ApostolicSync</span></a>
 
   <nav>
     <a href="/">Início</a>
@@ -188,7 +201,7 @@
   <section class="hero">
     <span class="tag">PROJETO OFICIAL</span>
 
-    <h1>Música e organização.<br><span>Em sincronismo.</span></h1>
+    <h1>Música e organização,<br><span>em sincronismo.</span></h1>
 
     <p class="subtitle">
       ApostolicSync é um projeto desenvolvido para facilitar

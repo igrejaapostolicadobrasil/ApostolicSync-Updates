@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Baixe as versões oficiais do ApostolicSync.">
+    <title>Downloads | ApostolicSync</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 16px;
+            background: #000000;
+            color: #ffffff;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        main {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        header {
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+        }
+
+        .muted {
+            color: #888888;
+        }
+
+        .card {
+            background: #101010;
+            border: 1px solid #293244;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 18px;
+        }
+
+        .version {
+            color: #50c878;
+            font-weight: bold;
+        }
+
+        .download {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 18px;
+            border-radius: 7px;
+            background: #50c878;
+            color: #07130b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .download:hover {
+            background: #70df96;
+        }
+
+        .error {
+            color: #fca5a5;
+        }
+
+        .hash {
+            overflow-wrap: anywhere;
+            font-size: 12px;
+        }
+
+        footer {
+            margin-top: 35px;
+            text-align: center;
+            font-size: 13px;
+            color: #777777;
+        }
+    </style>
+</head>
+
+<body>
+<main>
+    <header>
+        <h1>ApostolicSync</h1>
+        <p class="muted">Central oficial de downloads e atualizações</p>
+    </header>
+
+    <div id="status" class="muted">Consultando versões disponíveis...</div>
+
+    <section id="downloads"></section>
+
+    <footer>
+        ApostolicSync — Sistema de gerenciamento de letras
+    </footer>
+</main>
+
+<script>
+    function compareVersions(a, b) {
+        const first = a.split(".").map(Number);
+        const second = b.split(".").map(Number);
+        const length = Math.max(first.length, second.length);
+
+        for (let i = 0; i < length; i++) {
+            const x = first[i] || 0;
+            const y = second[i] || 0;
+
+            if (x !== y) return x - y;
+        }
+
+        return 0;
+    }
+
+    function createElement(tag, className, text) {
+        const element = document.createElement(tag);
+
+        if (className) element.className = className;
+        if (text !== undefined) element.textContent = text;
+
+        return element;
+    }
+
+    function showRelease(container, platform, release) {
+        const card = createElement("article", "card");
+
+        card.appendChild(
+            createElement(
+                "h2",
+                "",
+                platform === "android" ? "Android" : "Windows"
+            )
+        );
+
+        card.appendChild(
+            createElement("p", "version", "Versão " + release.version)
+        );
+
+        card.appendChild(
+            createElement("p", "", release.description)
+        );
+
+        const size = release.size_bytes
+            ? (release.size_bytes / 1024 / 1024).toFixed(2) + " MB"
+            : "Não informado";
+
+        card.appendChild(
+            createElement(
+                "p",
+                "muted",
+                "Publicado em " + release.release_date + " • " + size
+            )
+        );
+
+        const hashTitle = createElement("p", "muted", "SHA-256");
+        card.appendChild(hashTitle);
+
+        card.appendChild(
+            createElement("p", "hash", release.sha256 || "Não informado")
+        );
+
+        const link = createElement(
+            "a",
+            "download",
+            platform === "android" ? "Baixar APK" : "Baixar Windows"
+        );
+
+        link.href =
+            "/api/download/" +
+            platform +
+            "/" +
+            encodeURIComponent(release.version);
+
+        card.appendChild(link);
+        container.appendChild(card);
+    }
+
+    async function loadDownloads() {
+        const status = document.getElementById("status");
+        const container = document.getElementById("downloads");
+
+        try {
+            const response = await fetch("/api/releases");
+
+            if (!response.ok) {
+                throw new Error("Não foi possível consultar as versões.");
+            }
+
+            const data = await response.json();
+            let available = 0;
+
+            for (const platform of ["android", "windows"]) {
+                const releases = data[platform] || [];
+
+                if (releases.length === 0) continue;
+
+                releases.sort((a, b) =>
+                    compareVersions(b.version, a.version)
+                );
+
+                showRelease(container, platform, releases[0]);
+                available++;
+            }
+
+            if (available === 0) {
+                status.textContent = "Nenhuma versão disponível no momento.";
+            } else {
+                status.textContent = "Versões oficiais disponíveis para download.";
+            }
+
+        } catch (error) {
+            status.textContent = error.message;
+            status.className = "error";
+        }
+    }
+
+    loadDownloads();
+</script>
+</body>
+</html>

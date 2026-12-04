@@ -57,6 +57,14 @@ ALLOWED_EXTENSIONS = {
 
 WEBSITE_DIR = Path(__file__).resolve().parent.parent / "website"
 
+@app.get("/assets/apostolicsync_icon.jpg", include_in_schema=False)
+def apostolicsync_logo():
+    logo = WEBSITE_DIR / "assets" / "apostolicsync_icon.jpg"
+    if not logo.is_file():
+        raise HTTPException(404, "Logo não encontrada")
+    return FileResponse(logo, media_type="image/jpeg")
+
+
 
 def version_to_tuple(version):
     if not isinstance(version, str):

@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="ApostolicSync: sistema de envio e organização de músicas para igrejas.">
+  <title>ApostolicSync | Oficial</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #000000;
+      color: #ffffff;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 8%;
+      border-bottom: 1px solid #1b1b1b;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #50c878;
+      font-size: 23px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #285d3c;
+    }
+
+    nav a {
+      margin-left: 22px;
+      color: #aaaaaa;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #50c878;
+    }
+
+    .hero {
+      max-width: 1000px;
+      margin: auto;
+      padding: 110px 25px 90px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid #285d3c;
+      border-radius: 30px;
+      color: #50c878;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      margin: 25px 0 18px;
+      font-size: clamp(38px, 7vw, 65px);
+      letter-spacing: -2px;
+    }
+
+    h1 span {
+      color: #50c878;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: auto;
+      color: #888888;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 35px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 24px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .primary {
+      background: #50c878;
+      color: #101710;
+    }
+
+    .primary:hover {
+      background: #70df96;
+      transform: translateY(-2px);
+    }
+
+    .secondary {
+      border: 1px solid #252525;
+      color: #e5e9ef;
+    }
+
+    .secondary:hover {
+      border-color: #50c878;
+      color: #50c878;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 25px 80px;
+    }
+
+    .feature {
+      padding: 25px;
+      border: 1px solid #292f3a;
+      border-radius: 12px;
+      background: #101010;
+    }
+
+    .feature h2 {
+      color: #50c878;
+      font-size: 18px;
+    }
+
+    .feature p {
+      color: #888888;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 25px;
+      border-top: 1px solid #1b1b1b;
+      color: #777777;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 550px) {
+      header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      nav a {
+        margin: 0 9px;
+      }
+
+      .hero {
+        padding-top: 75px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="/" aria-label="ApostolicSync - Início"><img src="/assets/apostolicsync_icon.jpg" alt=""><span>ApostolicSync</span></a>
+
+  <nav>
+    <a href="/">Início</a>
+    <a href="/downloads">Downloads</a>
+    <a href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases"
+       target="_blank" rel="noopener noreferrer">Versões</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="tag">PROJETO OFICIAL</span>
+
+    <h1>Música e organização,<br><span>em sincronismo.</span></h1>
+
+    <p class="subtitle">
+      ApostolicSync é um projeto desenvolvido para facilitar
+      o envio e a organização de músicas durante os cultos,
+      conectando os dispositivos da equipe de forma simples.
+    </p>
+
+    <div class="actions">
+      <a class="button primary" href="/downloads">
+        Acessar downloads
+      </a>
+
+      <a class="button secondary"
+         href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases"
+         target="_blank" rel="noopener noreferrer">
+        Histórico de versões
+      </a>
+    </div>
+  </section>
+
+  <section class="features">
+
+
+    <article class="feature">
+      <h2>Atualizações</h2>
+      <p>
+        Consulte as versões oficiais e encontre os instaladores
+        disponíveis para cada plataforma.
+      </p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  ApostolicSync — Projeto de tecnologia para igrejas.
+  <br><br>
+  © 2026 ApostolicSync
+</footer>
+
+</body>
+</html>
