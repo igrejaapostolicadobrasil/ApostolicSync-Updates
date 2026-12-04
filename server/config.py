@@ -14,8 +14,9 @@ APP_NAME = "ApostolicSync"
 API_VERSION = "1.1.0"
 
 # Token administrativo configurado no ambiente do servidor.
-ADMIN_TOKEN = os.getenv("APOSTOLICSYNC_ADMIN_TOKEN")
-
+ADMIN_USERNAME = os.getenv("APOSTOLICSYNC_ADMIN_USERNAME")
+ADMIN_PASSWORD_HASH = os.getenv("APOSTOLICSYNC_ADMIN_PASSWORD_HASH")
+SESSION_SECRET = os.getenv("APOSTOLICSYNC_SESSION_SECRET")
 MAX_UPLOAD_SIZE = 1024 * 1024 * 1024  # 1 GB
 
 ANDROID_DIR.mkdir(parents=True, exist_ok=True)

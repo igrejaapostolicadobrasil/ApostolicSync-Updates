@@ -1,7 +1,7 @@
 
 import hashlib
 import re
-import secrets
+from pydantic import BaseModel
 from datetime import date
 from pathlib import Path
 
@@ -12,19 +12,30 @@ from fastapi import (
     UploadFile,
     File,
     Form,
-    Header,
+    Depends,
+    Response,
 )
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 
 from server.config import (
     APP_NAME,
     API_VERSION,
     ANDROID_DIR,
     WINDOWS_DIR,
-    ADMIN_TOKEN,
     MAX_UPLOAD_SIZE,
 )
-from server.database import load_catalog, save_catalog
+from server.github_releases import (
+    GitHubReleaseError,
+    list_releases as list_github_releases,
+    publish_release as publish_github_release,
+)
+from server.auth import (
+    COOKIE_NAME,
+    create_session,
+    require_admin,
+    session_cookie_options,
+    verify_password,
+)
 from server.models import UpdateResponse
 
 
@@ -78,18 +89,9 @@ def calculate_sha256(file_path):
     return digest.hexdigest()
 
 
-def verify_admin(token):
-    if not ADMIN_TOKEN:
-        raise HTTPException(
-            status_code=503,
-            detail="Token administrativo não configurado no servidor",
-        )
-
-    if not token or not secrets.compare_digest(token, ADMIN_TOKEN):
-        raise HTTPException(
-            status_code=401,
-            detail="Token administrativo inválido",
-        )
+class AdminLogin(BaseModel):
+    username: str
+    password: str
 
 
 def validate_filename(filename, platform):
@@ -107,9 +109,17 @@ def validate_filename(filename, platform):
         )
 
 
-def get_release(platform, version=None):
-    catalog = load_catalog()
-    releases = catalog.get(platform, [])
+
+async def get_release(platform, version=None):
+    try:
+        releases = await list_github_releases()
+    except GitHubReleaseError as error:
+        raise HTTPException(502, str(error))
+
+    releases = [
+        item for item in releases
+        if item.get("platform") == platform
+    ]
 
     if not releases:
         raise HTTPException(404, "Nenhuma versão publicada")
@@ -121,22 +131,13 @@ def get_release(platform, version=None):
 
         raise HTTPException(404, "Versão não encontrada")
 
-    return max(
-        releases,
-        key=lambda item: version_to_tuple(item["version"]),
-    )
-
-
-def validate_release_file(platform, release):
-    filename = release.get("filename")
-    validate_filename(filename, platform)
-
-    file_path = PLATFORMS[platform] / filename
-
-    if not file_path.is_file():
-        raise HTTPException(404, "Arquivo de atualização não encontrado")
-
-    return file_path
+    try:
+        return max(
+            releases,
+            key=lambda item: version_to_tuple(item["version"]),
+        )
+    except (KeyError, ValueError, TypeError):
+        raise HTTPException(502, "Metadados de versão inválidos")
 
 
 @app.get("/")
@@ -157,16 +158,47 @@ def admin_panel():
         raise HTTPException(404, "Painel administrativo não encontrado")
 
     return FileResponse(page, media_type="text/html")
-@app.post("/api/admin/verify")
-def verify_admin_access(
-    x_admin_token: str = Header(None),
-):
-    verify_admin(x_admin_token)
+@app.post("/api/admin/login")
+def admin_login(data: AdminLogin, response: Response):
+    from server.config import ADMIN_USERNAME, ADMIN_PASSWORD_HASH
 
-    return {
-        "authenticated": True,
-        "message": "Acesso autorizado",
-    }
+    if not ADMIN_USERNAME or not ADMIN_PASSWORD_HASH:
+        raise HTTPException(
+            status_code=503,
+            detail="Credenciais administrativas não configuradas.",
+        )
+
+    if data.username != ADMIN_USERNAME or not verify_password(
+        data.password,
+        ADMIN_PASSWORD_HASH,
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Usuário ou senha incorretos.",
+        )
+
+    session = create_session(data.username)
+    response.set_cookie(value=session, **session_cookie_options())
+
+    return {"authenticated": True}
+
+
+@app.get("/api/admin/session")
+def admin_session(_: bool = Depends(require_admin)):
+    return {"authenticated": True}
+
+
+@app.post("/api/admin/logout")
+def admin_logout(response: Response):
+    options = session_cookie_options()
+    response.delete_cookie(
+        key=COOKIE_NAME,
+        path="/",
+        secure=options["secure"],
+        httponly=True,
+        samesite="strict",
+    )
+    return {"authenticated": False}
 
 
 @app.get("/downloads", include_in_schema=False)
@@ -182,8 +214,9 @@ def downloads_page():
     return FileResponse(page, media_type="text/html")
 
 
+
 @app.get("/api/updates/{platform}", response_model=UpdateResponse)
-def check_update(
+async def check_update(
     platform: str,
     current_version: str = Query(...),
 ):
@@ -197,8 +230,7 @@ def check_update(
     except ValueError:
         raise HTTPException(400, "Versão instalada inválida")
 
-    release = get_release(platform)
-    file_path = validate_release_file(platform, release)
+    release = await get_release(platform)
 
     latest_version = release["version"]
     update_available = compare_versions(
@@ -206,7 +238,11 @@ def check_update(
         current_version,
     ) > 0
 
-    sha256 = release.get("sha256") or calculate_sha256(file_path)
+    if not release.get("download_url") or not release.get("sha256"):
+        raise HTTPException(
+            502,
+            "A versão publicada não possui URL ou SHA-256 válido",
+        )
 
     response_release = {
         "platform": platform,
@@ -216,7 +252,7 @@ def check_update(
         "description": release["description"],
         "filename": release["filename"],
         "download_url": f"/api/download/{platform}/{latest_version}",
-        "sha256": sha256,
+        "sha256": release["sha256"],
         "mandatory": release.get("mandatory", False),
     }
 
@@ -230,38 +266,46 @@ def check_update(
     }
 
 
+
 @app.get("/api/releases")
-def list_releases():
-    catalog = load_catalog()
+async def list_releases(_: bool = Depends(require_admin)):
+    try:
+        releases = await list_github_releases()
+    except GitHubReleaseError as error:
+        raise HTTPException(502, str(error))
 
     return {
-        "android": catalog["android"],
-        "windows": catalog["windows"],
+        "android": [
+            item for item in releases
+            if item.get("platform") == "android"
+        ],
+        "windows": [
+            item for item in releases
+            if item.get("platform") == "windows"
+        ],
     }
+
 
 
 @app.get("/api/download/{platform}")
 @app.get("/api/download/{platform}/{version}")
-def download_update(platform: str, version: str = None):
+async def download_update(platform: str, version: str = None):
     platform = platform.lower()
 
     if platform not in PLATFORMS:
         raise HTTPException(400, "Plataforma não suportada")
 
-    release = get_release(platform, version)
-    file_path = validate_release_file(platform, release)
+    release = await get_release(platform, version)
+    download_url = release.get("download_url", "")
 
-    media_type = (
-        "application/vnd.android.package-archive"
-        if platform == "android"
-        else "application/octet-stream"
+    if not download_url.startswith("https://github.com/"):
+        raise HTTPException(502, "URL pública de download inválida")
+
+    return RedirectResponse(
+        url=download_url,
+        status_code=307,
     )
 
-    return FileResponse(
-        path=file_path,
-        filename=release["filename"],
-        media_type=media_type,
-    )
 
 
 @app.post("/api/admin/releases/{platform}")
@@ -273,10 +317,8 @@ async def publish_release(
     description: str = Form(...),
     mandatory: bool = Form(False),
     file: UploadFile = File(...),
-    x_admin_token: str = Header(None),
+    _: bool = Depends(require_admin),
 ):
-    verify_admin(x_admin_token)
-
     platform = platform.lower()
 
     if platform not in PLATFORMS:
@@ -304,25 +346,27 @@ async def publish_release(
     extension = ALLOWED_EXTENSIONS[platform]
 
     if Path(file.filename or "").suffix.lower() != extension:
-        raise HTTPException(
-            400,
-            f"Envie um arquivo {extension}",
-        )
+        raise HTTPException(400, f"Envie um arquivo {extension}")
 
-    catalog = load_catalog()
-    releases = catalog[platform]
+    try:
+        releases = [
+            item for item in await list_github_releases()
+            if item.get("platform") == platform
+        ]
+    except GitHubReleaseError as error:
+        raise HTTPException(502, str(error))
 
     if any(item.get("version") == version for item in releases):
-        raise HTTPException(
-            409,
-            "Esta versão já foi publicada",
-        )
+        raise HTTPException(409, "Esta versão já foi publicada")
 
     if releases:
-        latest = max(
-            releases,
-            key=lambda item: version_to_tuple(item["version"]),
-        )
+        try:
+            latest = max(
+                releases,
+                key=lambda item: version_to_tuple(item["version"]),
+            )
+        except (KeyError, ValueError, TypeError):
+            raise HTTPException(502, "Histórico de versões inválido")
 
         if compare_versions(version, latest["version"]) <= 0:
             raise HTTPException(
@@ -337,83 +381,73 @@ async def publish_release(
             )
 
     filename = f"apostolicsync-{platform}-v{version}{extension}"
-    destination = PLATFORMS[platform] / filename
-    temporary = destination.with_name(destination.name + ".part")
-
-    if destination.exists():
-        raise HTTPException(
-            409,
-            "O arquivo desta versão já existe",
-        )
-
     digest = hashlib.sha256()
     total_size = 0
 
     try:
-        with open(temporary, "wb") as output:
-            while True:
-                chunk = await file.read(1024 * 1024)
+        while True:
+            chunk = await file.read(1024 * 1024)
 
-                if not chunk:
-                    break
+            if not chunk:
+                break
 
-                total_size += len(chunk)
+            total_size += len(chunk)
 
-                if total_size > MAX_UPLOAD_SIZE:
-                    raise HTTPException(
-                        413,
-                        "Arquivo ultrapassa o limite de 1 GB",
-                    )
+            if total_size > MAX_UPLOAD_SIZE:
+                raise HTTPException(
+                    413,
+                    "Arquivo ultrapassa o limite de 1 GB",
+                )
 
-                digest.update(chunk)
-                output.write(chunk)
+            digest.update(chunk)
 
         if total_size == 0:
             raise HTTPException(400, "Arquivo vazio")
 
-        sha256 = digest.hexdigest()
-        temporary.replace(destination)
-
-        new_release = {
+        metadata = {
             "platform": platform,
             "version": version,
             "version_code": version_code,
             "release_date": release_date,
             "description": description.strip(),
             "filename": filename,
-            "sha256": sha256,
+            "sha256": digest.hexdigest(),
             "size_bytes": total_size,
             "mandatory": mandatory,
         }
 
-        releases.append(new_release)
+        await file.seek(0)
 
-        try:
-            save_catalog(catalog)
-        except Exception:
-            destination.unlink(missing_ok=True)
-            raise
+        published = await publish_github_release(
+            platform=platform,
+            version=version,
+            filename=filename,
+            metadata=metadata,
+            upload_file=file,
+            content_type=file.content_type or "application/octet-stream",
+            total_size=total_size,
+        )
 
         return {
             "status": "published",
             "platform": platform,
             "version": version,
             "filename": filename,
-            "sha256": sha256,
+            "sha256": metadata["sha256"],
             "size_bytes": total_size,
+            "download_url": published["download_url"],
         }
 
     except HTTPException:
-        if temporary.exists():
-            temporary.unlink()
         raise
 
+    except GitHubReleaseError as error:
+        raise HTTPException(502, str(error))
+
     except Exception:
-        if temporary.exists():
-            temporary.unlink()
         raise HTTPException(
             500,
-            "Falha ao publicar a atualização",
+            "Falha ao publicar a atualização no GitHub",
         )
 
     finally:

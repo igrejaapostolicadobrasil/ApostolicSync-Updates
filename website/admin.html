@@ -149,25 +149,44 @@
         <p class="muted">Painel administrativo de atualizações</p>
     </header>
 
-    <section class="card">
+    <section id="loginCard" class="card">
         <h2>Acesso administrativo</h2>
 
-        <label for="token">Token administrativo</label>
-        <input
-            id="token"
-            type="password"
-            placeholder="Digite seu token"
-            autocomplete="off"
-        >
+        <form id="loginForm">
+            <label for="username">Usuário</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                required
+            >
 
-        <button type="button" onclick="connectAdmin()">
-            Acessar painel
-        </button>
+            <label for="password">Senha</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button id="loginButton" type="submit">
+                Entrar
+            </button>
+        </form>
 
         <p id="accessStatus" class="status muted"></p>
     </section>
 
     <section id="dashboard" class="hidden">
+        <div class="card">
+            <h2>Sessão administrativa</h2>
+            <p class="muted">Você está autenticado.</p>
+            <button type="button" class="secondary" onclick="logoutAdmin()">
+                Sair
+            </button>
+        </div>
 
         <div class="card">
             <h2>Publicar atualização</h2>
@@ -261,9 +280,6 @@
 </div>
 
 <script>
-    let adminToken = "";
-
-    const tokenInput = document.getElementById("token");
     const platformInput = document.getElementById("platform");
     const fileInput = document.getElementById("file");
 
@@ -288,44 +304,91 @@
 
     platformInput.addEventListener("change", updateFileType);
 
-    async function connectAdmin() {
-    const token = tokenInput.value.trim();
-    const status = document.getElementById("accessStatus");
-
-    if (!token) {
-        status.textContent = "Informe o token administrativo.";
-        return;
+    function showDashboard() {
+        document.getElementById("loginCard").classList.add("hidden");
+        document.getElementById("dashboard").classList.remove("hidden");
     }
 
-    try {
-        const response = await fetch("/api/admin/verify", {
-            method: "POST",
-            headers: {
-                "X-Admin-Token": token
+    function showLogin() {
+        document.getElementById("dashboard").classList.add("hidden");
+        document.getElementById("loginCard").classList.remove("hidden");
+    }
+
+    async function connectAdmin(event) {
+        event.preventDefault();
+
+        const status = document.getElementById("accessStatus");
+        const button = document.getElementById("loginButton");
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value;
+
+        button.disabled = true;
+        status.textContent = "Verificando acesso...";
+
+        try {
+            const response = await fetch("/api/admin/login", {
+                method: "POST",
+                credentials: "same-origin",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ username, password })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.detail || "Falha na autenticação.");
             }
-        });
 
-        const result = await response.json();
+            document.getElementById("password").value = "";
+            status.textContent = "Acesso autorizado.";
+            showDashboard();
+            await loadHistory();
 
-        if (!response.ok) {
-            throw new Error(result.detail || "Token inválido.");
+        } catch (error) {
+            status.textContent = "Erro: " + error.message;
+        } finally {
+            button.disabled = false;
         }
-
-        adminToken = token;
-
-        document.getElementById("dashboard")
-            .classList.remove("hidden");
-
-        tokenInput.value = "";
-        status.textContent = "Acesso autorizado.";
-
-        await loadHistory();
-
-    } catch (error) {
-        adminToken = "";
-        status.textContent = "Erro: " + error.message;
     }
-}
+
+    async function logoutAdmin() {
+        try {
+            await fetch("/api/admin/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            showLogin();
+            document.getElementById("loginForm").reset();
+            document.getElementById("accessStatus").textContent =
+                "Sessão encerrada.";
+            document.getElementById("history").textContent = "";
+        }
+    }
+
+    async function restoreSession() {
+        try {
+            const response = await fetch("/api/admin/session", {
+                credentials: "same-origin"
+            });
+
+            if (!response.ok) {
+                showLogin();
+                return;
+            }
+
+            showDashboard();
+            await loadHistory();
+
+        } catch {
+            showLogin();
+        }
+    }
+
+    document.getElementById("loginForm")
+        .addEventListener("submit", connectAdmin);
 
     document.getElementById("publishForm")
         .addEventListener("submit", async event => {
@@ -351,9 +414,7 @@
                     `/api/admin/releases/${platform}`,
                     {
                         method: "POST",
-                        headers: {
-                            "X-Admin-Token": adminToken
-                        },
+                        credentials: "same-origin",
                         body: formData
                     }
                 );
@@ -392,7 +453,14 @@
         container.textContent = "Carregando histórico...";
 
         try {
-            const response = await fetch("/api/releases");
+            const response = await fetch("/api/releases", {
+                credentials: "same-origin"
+            });
+
+            if (response.status === 401) {
+                showLogin();
+                throw new Error("Sua sessão expirou. Entre novamente.");
+            }
 
             if (!response.ok) {
                 throw new Error("Falha ao carregar histórico.");
@@ -454,6 +522,8 @@
 
     document.getElementById("releaseDate").value =
         new Date().toISOString().slice(0, 10);
+
+    restoreSession();
 </script>
 
 </body>
