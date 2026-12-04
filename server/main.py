@@ -283,7 +283,7 @@ async def check_update(
 
 
 @app.get("/api/releases")
-async def list_releases(_: bool = Depends(require_admin)):
+async def list_releases():
     try:
         releases = await list_github_releases()
     except GitHubReleaseError as error:
@@ -467,4 +467,5 @@ async def publish_release(
 
     finally:
         await file.close()
+
 

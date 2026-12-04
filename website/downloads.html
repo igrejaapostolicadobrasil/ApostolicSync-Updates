@@ -142,6 +142,22 @@
             gap: 12px;
             margin-bottom: 22px;
         }
+        .card.recommended {
+            border: 1px solid #50c878;
+            box-shadow: 0 0 22px rgba(80, 200, 120, .10);
+        }
+        .recommendation-badge {
+            display: inline-block;
+            width: fit-content;
+            margin: -8px 0 18px;
+            padding: 7px 11px;
+            border: 1px solid #285d3c;
+            border-radius: 20px;
+            color: #50c878;
+            background: rgba(80, 200, 120, .08);
+            font-size: 11px;
+            font-weight: 700;
+        }
         .platform {
             display: flex;
             align-items: center;
@@ -345,9 +361,22 @@
         return element;
     }
 
+    function detectPlatform() {
+        const ua = navigator.userAgent || "";
+        const platform = navigator.userAgentData?.platform || navigator.platform || "";
+
+        if (/Android/i.test(ua)) return "android";
+        if (/Windows/i.test(platform) || /Windows NT/i.test(ua)) return "windows";
+
+        return null;
+    }
+
+    const detectedPlatform = detectPlatform();
+
     function showRelease(container, platform, release) {
         const isAndroid = platform === "android";
-        const card = createElement("article", "card");
+        const recommended = platform === detectedPlatform;
+        const card = createElement("article", recommended ? "card recommended" : "card");
 
         const top = createElement("div", "card-top");
         const platformInfo = createElement("div", "platform");
@@ -359,6 +388,14 @@
         top.appendChild(platformInfo);
         top.appendChild(createElement("span", "version", "Versão " + release.version));
         card.appendChild(top);
+
+        if (recommended) {
+            card.appendChild(createElement(
+                "div",
+                "recommendation-badge",
+                "Recomendado para seu dispositivo"
+            ));
+        }
 
         card.appendChild(createElement(
             "p",
@@ -417,7 +454,11 @@
                 status.textContent = "Nenhuma versão disponível no momento. Volte mais tarde para consultar novas publicações.";
                 container.appendChild(createElement("div", "empty", "Ainda não há instaladores publicados para download."));
             } else {
-                status.textContent = "Versões oficiais disponíveis para download.";
+                status.textContent = detectedPlatform === "android"
+                    ? "Detectamos Android. O download APK está destacado."
+                    : detectedPlatform === "windows"
+                        ? "Detectamos Windows. O download para computador está destacado."
+                        : "Versões oficiais disponíveis para download.";
                 status.className = "success";
             }
         } catch (error) {
@@ -430,6 +471,7 @@
 </script>
 </body>
 </html>
+
 
 
 
