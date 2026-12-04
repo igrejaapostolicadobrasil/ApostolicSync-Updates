@@ -142,13 +142,12 @@ async def get_release(platform, version=None):
 
 @app.get("/")
 def home():
-    return {
-        "app": APP_NAME,
-        "service": "Updates API",
-        "version": API_VERSION,
-        "status": "online",
-    }
+    page = WEBSITE_DIR / "index.html"
 
+    if not page.is_file():
+        raise HTTPException(404, "Página inicial não encontrada")
+
+    return FileResponse(page, media_type="text/html")
 
 @app.get("/admin", include_in_schema=False)
 def admin_panel():
