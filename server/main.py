@@ -57,6 +57,14 @@ ALLOWED_EXTENSIONS = {
 
 WEBSITE_DIR = Path(__file__).resolve().parent.parent / "website"
 
+@app.get("/assets/rounded-apostolicsync-icon.png", include_in_schema=False)
+def apostolicsync_logo_rounded():
+    logo = WEBSITE_DIR / "assets" / "rounded-apostolicsync-icon.png"
+    if not logo.is_file():
+        raise HTTPException(404, "Logo não encontrada")
+    return FileResponse(logo, media_type="image/png")
+
+
 @app.get("/assets/apostolicsync_icon.jpg", include_in_schema=False)
 def apostolicsync_logo():
     logo = WEBSITE_DIR / "assets" / "apostolicsync_icon.jpg"
@@ -459,3 +467,4 @@ async def publish_release(
 
     finally:
         await file.close()
+
