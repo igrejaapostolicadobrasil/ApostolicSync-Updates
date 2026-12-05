@@ -41,6 +41,15 @@
     .media-slot { display:grid; min-height:190px; place-content:center; padding:22px; border:1px dashed rgba(115,188,136,.3); border-radius:13px; color:#c9d3cb; text-align:center; }
     .media-slot strong { color:var(--green-light); font-size:13px; }
     .media-slot span { margin-top:8px; color:#8e9a90; font-size:12px; line-height:1.6; }
+    .connection-instructions { margin-top:24px; padding-top:18px; border-top:1px solid var(--line); }
+    .connection-instructions h3,.guide-grid h3 { margin:0 0 10px; color:var(--green-light); font-size:16px; }
+    .connection-instructions p { margin:0 0 12px; color:#c8d0c9; font-size:14px; line-height:1.75; }
+    .tutorial-media.android-config img { width:min(100%,240px); margin-inline:auto; }
+    .tutorial-media-grid { display:grid; gap:18px; }
+    .tutorial-media { margin:0; overflow:hidden; border:1px solid var(--line); border-radius:13px; background:rgba(0,0,0,.2); }
+    .tutorial-media img { display:block; width:100%; height:auto; }
+    .tutorial-media figcaption { padding:11px 13px; color:#c8d0c9; font-size:12px; line-height:1.5; }
+    .tutorial-media figcaption strong { display:block; margin-bottom:3px; color:var(--green-light); font-size:13px; }
     .faq { display:grid; gap:10px; }
     details { padding:15px 16px; border:1px solid rgba(206,235,214,.1); border-radius:11px; background:rgba(0,0,0,.14); }
     summary { color:#e3eae4; font-weight:600; cursor:pointer; }
@@ -66,61 +75,73 @@
   <section class="hero">
     <span class="eyebrow">CENTRAL DE AJUDA</span>
     <h1>Vamos deixar tudo<br><span>em sincronia.</span></h1>
-    <p class="intro">Encontre orientações para instalar os aplicativos, conectar os dispositivos e resolver problemas comuns. Os espaços de mídia estão preparados para receber capturas e demonstrações reais.</p>
+    <p class="intro">Encontre orientações para instalar os aplicativos, conectar os dispositivos e resolver problemas comuns. Confira os tutoriais visuais para instalar e configurar o ApostolicSync.</p>
     <nav class="quick-links" aria-label="Ir para um guia">
-      <a href="#windows">Instalação Windows</a><a href="#android">Instalação Android</a><a href="#conexao">Conexão</a><a href="#problemas">Problemas frequentes</a>
+      <a href="#windows">Instalação Windows</a><a href="#android">Instalação Android</a><a href="#problemas">Problemas frequentes</a>
     </nav>
   </section>
 
   <section class="guide-section" id="windows">
     <span class="eyebrow">TUTORIAL 01</span>
-    <h2>Instalar no Windows</h2>
-    <p>Use o instalador EXE publicado na página oficial de downloads.</p>
+    <h2>Instalar e configurar no Windows</h2>
+    <p>Instale o aplicativo no computador que será responsável por receber e exibir as músicas enviadas pelo Android.</p>
+
     <div class="guide-grid">
-      <ol>
-        <li>Na página de downloads, selecione Windows e baixe o arquivo EXE oficial.</li>
-        <li>Quando o download terminar, abra o arquivo para iniciar a instalação.</li>
-        <li>Conclua as etapas apresentadas pelo instalador e abra o ApostolicSync.</li>
-      </ol>
-      <div class="media-slot" role="img" aria-label="Espaço reservado para capturas reais do instalador Windows">
-        <strong>Capturas reais do Windows</strong><span>Espaço reservado para demonstrar o download, as telas do instalador e a primeira abertura.</span>
+      <div>
+        <h3>Instalação</h3>
+        <ol>
+          <li>Na página de downloads, selecione Windows e baixe o instalador EXE oficial.</li>
+          <li>Quando o download terminar, abra o arquivo para iniciar a instalação.</li>
+          <li>Conclua as etapas apresentadas pelo instalador e abra o ApostolicSync.</li>
+        </ol>
+
+        <div class="connection-instructions">
+          <h3>Configurar o computador receptor</h3>
+          <p>Com o ApostolicSync aberto, acesse <strong>Configurações</strong> e localize o endereço de conexão exibido pelo aplicativo. O endereço já contém o IP identificado automaticamente pelo sistema.</p>
+          <p>Copie o endereço completo e envie-o ao dispositivo Android que será utilizado para transmitir as músicas. Esse será o endereço informado no aplicativo móvel para estabelecer a conexão.</p>
+        </div>
       </div>
+
+      <figure class="tutorial-media">
+        <img src="assets/tutorials/windows/windows-config.gif" alt="Configuração do endereço de conexão no ApostolicSync para Windows" loading="lazy">
+        <figcaption><strong>Configuração do Windows</strong>Localize e compartilhe o endereço de conexão com o dispositivo Android.</figcaption>
+      </figure>
     </div>
-    <p class="note">Baixe o executável somente pelo canal oficial ApostolicSync. A aparência exata das telas de instalação pode variar conforme a versão do Windows.</p>
+
+    <p class="note">Mantenha o ApostolicSync aberto no computador enquanto utiliza o dispositivo Android para enviar músicas.</p>
   </section>
 
   <section class="guide-section" id="android">
     <span class="eyebrow">TUTORIAL 02</span>
-    <h2>Instalar no Android</h2>
-    <p>O aplicativo Android é distribuído como APK para instalação no dispositivo.</p>
+    <h2>Instalar e configurar no Android</h2>
+    <p>O aplicativo Android funciona como dispositivo de envio das músicas para o computador que está executando o ApostolicSync.</p>
+
     <div class="guide-grid">
-      <ol>
-        <li>Na página de downloads, selecione Android e baixe o APK oficial.</li>
-        <li>Abra o arquivo baixado. Se o Android solicitar, permita temporariamente que o aplicativo usado para abrir o arquivo instale APKs.</li>
-        <li>Confirme a instalação e abra o ApostolicSync quando o Android concluir.</li>
-      </ol>
-      <div class="media-slot" role="img" aria-label="Espaço reservado para capturas reais da instalação Android">
-        <strong>Capturas reais do Android</strong><span>Espaço reservado para demonstrar o download, a confirmação de instalação e a primeira abertura.</span>
+      <div>
+        <h3>Instalação</h3>
+        <ol>
+          <li>Na página de downloads, selecione Android e baixe o APK oficial.</li>
+          <li>Abra o arquivo baixado. Se o Android solicitar, permita temporariamente que o aplicativo utilizado para abrir o arquivo instale APKs.</li>
+          <li>Confirme a instalação e abra o ApostolicSync quando o processo terminar.</li>
+        </ol>
+
+        <div class="connection-instructions">
+          <h3>Conectar ao computador</h3>
+          <p>Com o endereço de conexão recebido do computador, abra o ApostolicSync no Android. Na tela inicial, acesse a primeira opção, que direciona às configurações de conexão.</p>
+          <p>Localize o campo destinado ao endereço do servidor, cole o link completo com o IP e toque em <strong>Conectar</strong>. Se os dados estiverem corretos e os dispositivos estiverem na mesma rede local, a conexão deverá ser estabelecida em poucos instantes.</p>
+        </div>
       </div>
+
+      <figure class="tutorial-media android-config">
+        <img src="assets/tutorials/android/android-config.gif" alt="Configuração da conexão do ApostolicSync no Android" loading="lazy">
+        <figcaption><strong>Configuração do Android</strong>Insira o endereço recebido do computador e conecte o dispositivo.</figcaption>
+      </figure>
     </div>
-    <p class="note">O nome dos menus de permissão pode variar conforme a versão do Android e a marca do dispositivo.</p>
+
+    <p class="note">Se a conexão não funcionar, confira se o computador e o Android estão conectados à mesma rede local. Verifique também se o endereço completo foi copiado corretamente e se o ApostolicSync continua aberto no computador.</p>
   </section>
 
-  <section class="guide-section" id="conexao">
-    <span class="eyebrow">TUTORIAL 03</span>
-    <h2>Conectar os dispositivos</h2>
-    <p>O tablet Android é o cliente de envio; o computador Windows recebe as músicas e mantém os controles do culto.</p>
-    <div class="guide-grid">
-      <ol>
-        <li>Conecte o tablet e o computador à internet.</li>
-        <li>Abra o ApostolicSync nos dois dispositivos e aguarde a conexão com o serviço.</li>
-        <li>Envie uma música pelo Android e confira o recebimento no aplicativo Windows.</li>
-      </ol>
-      <div class="media-slot" role="img" aria-label="Espaço reservado para demonstração real da conexão entre os dispositivos">
-        <strong>Demonstração da conexão</strong><span>Espaço reservado para um vídeo curto ou capturas reais do envio no Android e recebimento no Windows.</span>
-      </div>
-    </div>
-  </section>
+
 
   <section class="guide-section" id="problemas">
     <span class="eyebrow">SOLUÇÃO DE PROBLEMAS</span>

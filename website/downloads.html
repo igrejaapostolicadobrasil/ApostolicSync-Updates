@@ -129,10 +129,14 @@
     .tutorial-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 24px; align-items: start; }
     .tutorial ol { margin: 0; padding-left: 21px; }
     .tutorial li { margin: 0 0 14px; padding-left: 5px; color: #c8d0c9; line-height: 1.65; }
+    .tutorial-preview { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; min-width:0; margin:0; padding:12px; border:1px solid var(--line); border-radius:13px; background:rgba(0,0,0,.16); }
+    .tutorial-preview img { display:block; width:100%; max-height:380px; object-fit:contain; border-radius:9px; }
+    .tutorial-preview img.android-preview { width:min(100%,230px); margin-inline:auto; }
+    .tutorial-preview figcaption strong { display:block; margin-bottom:4px; color:var(--green-light); font-size:13px; }
+    .tutorial-preview figcaption { color:var(--muted); font-size:12px; line-height:1.55; text-align:center; }
     .media-slot { display: grid; min-height: 190px; place-content: center; padding: 22px; border: 1px dashed rgba(115,188,136,.3); border-radius: 13px; color: #c9d3cb; text-align: center; }
     .media-slot strong { color: var(--green-light); font-size: 13px; }
     .media-slot span { margin-top: 8px; color: #8e9a90; font-size: 12px; line-height: 1.6; }
-    .connection-note { margin: 18px 0 0; padding: 15px 17px; border-left: 2px solid var(--green); border-radius: 0 9px 9px 0; background: rgba(80,200,120,.055); color: #b6c0b8; font-size: 13px; line-height: 1.7; }
     .download-thanks { position: fixed; z-index: 20; inset: 0; display: grid; place-content: center; padding: 24px; background: rgba(1,3,2,.97); text-align: center; -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px); }
     .download-thanks::before { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 48%, rgba(56,170,94,.18), transparent 56%); content: ""; }
     .download-thanks h2 { margin: 0; font-size: clamp(32px, 7vw, 58px); letter-spacing: -1.7px; }
@@ -201,12 +205,15 @@
       <p class="tutorial-intro" id="tutorial-intro"></p>
       <div class="tutorial-grid">
         <ol id="tutorial-steps"></ol>
-        <div class="media-slot" role="img" aria-label="Espaço reservado para imagem real do tutorial">
-          <strong id="tutorial-media-title">Imagem do tutorial</strong>
-          <span id="tutorial-media-note">Espaço reservado para uma captura ou demonstração real do processo.</span>
-        </div>
+        <figure class="tutorial-preview">
+          <img id="tutorial-media-image" src="assets/tutorials/windows/windows-download.gif" alt="Demonstração do download do ApostolicSync" loading="lazy">
+          <figcaption>
+            <strong id="tutorial-media-title"></strong>
+            <span id="tutorial-media-note"></span>
+          </figcaption>
+        </figure>
       </div>
-      <p class="connection-note"><strong>Conexão entre dispositivos:</strong> conecte os dois aplicativos à internet e use o Windows como estação de controle. O Android é usado para enviar as músicas. <a class="text-link" href="help.html#conexao">Ver guia de conexão</a></p>
+
     </div>
   </section>
 
@@ -350,7 +357,15 @@
     document.getElementById("tutorial-title").textContent = "Instalar o ApostolicSync no " + platformNames[platform];
     document.getElementById("tutorial-intro").textContent = details.intro;
     document.getElementById("tutorial-media-title").textContent = details.media;
-    document.getElementById("tutorial-media-note").textContent = "Espaço reservado para uma imagem real do processo. A captura será adicionada quando estiver disponível.";
+
+    const mediaImage = document.getElementById("tutorial-media-image");
+    mediaImage.src = "assets/tutorials/" + platform + "/" + platform + "-download.gif";
+    mediaImage.alt = "Demonstração do download e instalação do ApostolicSync no " + platformNames[platform];
+    mediaImage.className = platform === "android" ? "android-preview" : "";
+
+    document.getElementById("tutorial-media-note").textContent =
+      "Demonstração visual das etapas de download e instalação.";
+
     const list = document.getElementById("tutorial-steps");
     list.replaceChildren();
     details.steps.forEach(step => list.appendChild(makeElement("li", "", step)));
