@@ -1,24 +1,17 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ApostolicSync Updates</title>
-
     <style>
-* {
-    box-sizing: border-box;
-}
-
+* { box-sizing: border-box; }
 :root {
     --green: #50c878;
     --green-light: #70df96;
     --muted: #929292;
     --line: #252525;
-    --panel: #0c0c0c;
 }
-
 body {
     position: relative;
     min-height: 100vh;
@@ -29,7 +22,6 @@ body {
     color: #fff;
     font-family: "Segoe UI", Arial, sans-serif;
 }
-
 .ambient-layer {
     position: fixed;
     z-index: 0;
@@ -40,42 +32,32 @@ body {
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
 }
-
-.ambient-layer::before,
-.ambient-layer::after {
+.ambient-layer::before, .ambient-layer::after {
     position: absolute;
     width: min(66vw, 760px);
     height: min(62vh, 560px);
     content: "";
     filter: blur(52px);
     opacity: .7;
-    will-change: transform, opacity;
-    background: radial-gradient(ellipse at center, rgba(61,190,104,.22) 0%, rgba(54,171,94,.12) 29%, rgba(43,134,75,.055) 52%, transparent 76%);
+    background: radial-gradient(ellipse at center, rgba(61,190,104,.22), rgba(54,171,94,.12) 29%, rgba(43,134,75,.055) 52%, transparent 76%);
     animation: ambient-pulse 5s ease-in-out infinite;
 }
-
-.ambient-layer::before {
-    top: -25vh;
-    left: -22vw;
-}
-
+.ambient-layer::before { top: -25vh; left: -22vw; }
 .ambient-layer::after {
     right: -22vw;
     bottom: -26vh;
     animation-delay: -2.5s;
-    background: radial-gradient(ellipse at center, rgba(61,190,104,.2) 0%, rgba(54,171,94,.11) 29%, rgba(43,134,75,.05) 52%, transparent 76%);
 }
-
 @keyframes ambient-pulse {
     0%, 100% { opacity: .5; transform: scale(.96); }
     50% { opacity: .88; transform: scale(1.035); }
 }
-
 @media (prefers-reduced-motion: reduce) {
-    .ambient-layer::before,
-    .ambient-layer::after { animation-duration: .01ms; animation-iteration-count: 1; }
+    .ambient-layer::before, .ambient-layer::after {
+        animation-duration: .01ms;
+        animation-iteration-count: 1;
+    }
 }
-
 .topbar {
     position: relative;
     z-index: 1;
@@ -87,7 +69,6 @@ body {
     gap: 20px;
     border-bottom: 1px solid #1b1b1b;
 }
-
 .brand {
     display: flex;
     align-items: center;
@@ -97,31 +78,19 @@ body {
     font-size: 23px;
     font-weight: 700;
 }
-
 .brand img {
     width: 42px;
     height: 42px;
     border-radius: 50%;
     object-fit: cover;
 }
-
-.topbar nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
+.topbar nav { display: flex; align-items: center; gap: 25px; }
 .topbar nav a {
     color: #aaa;
     text-decoration: none;
     font-size: 14px;
-    transition: color .2s ease;
 }
-
-.topbar nav a:hover {
-    color: var(--green);
-}
-
+.topbar nav a:hover { color: var(--green); }
 .container {
     position: relative;
     z-index: 1;
@@ -129,12 +98,7 @@ body {
     margin: 0 auto;
     padding-bottom: 70px;
 }
-
-.hero {
-    text-align: center;
-    padding: 75px 15px 48px;
-}
-
+.hero { text-align: center; padding: 75px 15px 48px; }
 .eyebrow {
     display: inline-block;
     padding: 8px 15px;
@@ -144,39 +108,16 @@ body {
     font-size: 12px;
     letter-spacing: 1px;
 }
-
-.hero h1 {
-    margin: 22px 0 12px;
-    font-size: clamp(30px, 5vw, 46px);
-    line-height: 1.15;
-}
-
-.hero h1 span {
-    color: var(--green);
-}
-
-.hero p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-#loginCard {
-    max-width: 520px;
-    margin: 0 auto;
-}
-
+.hero h1 { margin: 22px 0 12px; font-size: clamp(30px, 5vw, 46px); }
+.hero h1 span { color: var(--green); }
+.hero p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+#loginCard { max-width: 520px; margin: 0 auto; }
 #dashboard {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
 }
-
-#dashboard.hidden {
-    display: none;
-}
-
+#dashboard.hidden { display: none; }
 #dashboard > .card:first-child {
     grid-column: 1 / -1;
     display: flex;
@@ -184,16 +125,8 @@ body {
     flex-wrap: wrap;
     gap: 12px 20px;
 }
-
-#dashboard > .card:first-child h2,
-#dashboard > .card:first-child p {
-    margin: 0;
-}
-
-#dashboard > .card:first-child button {
-    margin-left: auto;
-}
-
+#dashboard > .card:first-child h2, #dashboard > .card:first-child p { margin: 0; }
+#dashboard > .card:first-child button { margin-left: auto; }
 .card {
     min-width: 0;
     padding: 25px;
@@ -204,33 +137,16 @@ body {
     backdrop-filter: blur(22px) saturate(120%);
     box-shadow: 0 24px 80px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
 }
-
-.card h2 {
-    margin-top: 0;
-    margin-bottom: 10px;
-    font-size: 20px;
-    color: #fff;
-}
-
-.card p {
-    color: var(--muted);
-    line-height: 1.55;
-}
-
-.muted {
-    color: var(--muted);
-}
-
+.card h2 { margin-top: 0; margin-bottom: 10px; font-size: 20px; }
+.card p { color: var(--muted); line-height: 1.55; }
+.muted { color: var(--muted); }
 label {
     display: block;
     margin: 18px 0 8px;
     color: #b5b5b5;
     font-size: 14px;
 }
-
-input,
-select,
-textarea {
+input, select, textarea {
     width: 100%;
     padding: 13px 14px;
     border: 1px solid #292929;
@@ -240,31 +156,12 @@ textarea {
     color: #fff;
     font: inherit;
     font-size: 14px;
-    transition: border-color .2s ease;
 }
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--green);
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-input[type="checkbox"] {
-    width: auto;
-    accent-color: var(--green);
-}
-
-.checkbox {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
+input:focus, select:focus, textarea:focus { border-color: var(--green); }
+input:disabled, select:disabled { opacity: .55; }
+textarea { min-height: 100px; resize: vertical; }
+input[type="checkbox"] { width: auto; accent-color: var(--green); }
+.checkbox { display: flex; align-items: center; gap: 10px; }
 button {
     border: 1px solid var(--green);
     border-radius: 9px;
@@ -275,51 +172,37 @@ button {
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background .2s ease, border-color .2s ease;
 }
-
-button:hover:not(:disabled) {
-    background: var(--green-light);
-    border-color: var(--green-light);
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: wait;
-}
-
+button:hover:not(:disabled) { background: var(--green-light); border-color: var(--green-light); }
+button:disabled { opacity: .5; cursor: wait; }
 .secondary {
     background: transparent;
     border-color: #353535;
     color: #ddd;
 }
-
-.secondary:hover:not(:disabled) {
-    background: #151515;
-    border-color: var(--green);
+.secondary:hover:not(:disabled) { background: #151515; border-color: var(--green); }
+.danger-button {
+    background: transparent;
+    border-color: #8f3434;
+    color: #ffaaaa;
 }
-
+.danger-button:hover:not(:disabled) {
+    background: #351313;
+    border-color: #e46a6a;
+}
 .status {
     margin-top: 15px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     line-height: 1.5;
 }
-
 .release {
     padding: 17px 0;
     border-top: 1px solid var(--line);
     overflow-wrap: anywhere;
 }
-
-.release:first-child {
-    border-top: 0;
-}
-
-.release a {
-    color: var(--green-light);
-}
-
+.release:first-child { border-top: 0; }
+.release a { color: var(--green-light); }
 .tag {
     display: inline-block;
     padding: 5px 10px;
@@ -329,69 +212,28 @@ button:disabled {
     color: var(--green-light);
     font-size: 12px;
 }
-
-.danger {
-    color: #fca5a5;
-}
-
-.hidden {
-    display: none;
-}
-
+.release-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.release-actions button { margin-top: 8px; }
+.hidden { display: none !important; }
 @media (max-width: 700px) {
-    .topbar {
-        padding: 14px 20px;
-    }
-
-    .topbar nav {
-        gap: 15px;
-    }
-
-    .brand {
-        font-size: 19px;
-    }
-
-    .brand img {
-        width: 36px;
-        height: 36px;
-    }
-
-    .hero {
-        padding-top: 55px;
-    }
-
-    #dashboard {
-        grid-template-columns: 1fr;
-    }
-
-    #dashboard > .card:first-child {
-        grid-column: auto;
-    }
-
-    #dashboard > .card:first-child button {
-        margin-left: 0;
-    }
+    .topbar { padding: 14px 20px; }
+    .topbar nav { gap: 15px; }
+    .brand { font-size: 19px; }
+    .brand img { width: 36px; height: 36px; }
+    .hero { padding-top: 55px; }
+    #dashboard { grid-template-columns: 1fr; }
+    #dashboard > .card:first-child { grid-column: auto; }
+    #dashboard > .card:first-child button { margin-left: 0; }
 }
-
 @media (max-width: 420px) {
-    .topbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .topbar nav {
-        padding-left: 2px;
-    }
-
-    .card {
-        padding: 19px;
-    }
+    .topbar { align-items: flex-start; flex-direction: column; }
+    .topbar nav { padding-left: 2px; }
+    .card { padding: 19px; }
 }
-</style>
+    </style>
     <link rel="icon" type="image/png" href="assets/rounded-apostolicsync-icon.png">
     <link rel="apple-touch-icon" href="assets/rounded-apostolicsync-icon.png">
 </head>
-
 <body>
 <div class="ambient-layer" aria-hidden="true"></div>
 <header class="topbar">
@@ -399,7 +241,6 @@ button:disabled {
         <img src="assets/rounded-apostolicsync-icon.png" alt="">
         <span>ApostolicSync</span>
     </a>
-
     <nav aria-label="Navegação principal">
         <a href="index.html">Início</a>
         <a href="downloads.html">Downloads</a>
@@ -411,36 +252,18 @@ button:disabled {
     <section class="hero">
         <span class="eyebrow">ÁREA ADMINISTRATIVA</span>
         <h1>Gerencie suas <span>atualizações.</span></h1>
-        <p>Publique e acompanhe as versões do ApostolicSync.</p>
+        <p>Publique, substitua e remova versões do ApostolicSync.</p>
     </section>
 
     <section id="loginCard" class="card">
         <h2>Acesso administrativo</h2>
-
         <form id="loginForm">
             <label for="username">Usuário</label>
-            <input
-                id="username"
-                name="username"
-                type="text"
-                autocomplete="username"
-                required
-            >
-
+            <input id="username" name="username" type="text" autocomplete="username" required>
             <label for="password">Senha</label>
-            <input
-                id="password"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                required
-            >
-
-            <button id="loginButton" type="submit">
-                Entrar
-            </button>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button id="loginButton" type="submit">Entrar</button>
         </form>
-
         <p id="accessStatus" class="status muted"></p>
     </section>
 
@@ -448,16 +271,13 @@ button:disabled {
         <div class="card">
             <h2>Sessão administrativa</h2>
             <p class="muted">Você está autenticado.</p>
-            <button type="button" class="secondary" onclick="logoutAdmin()">
-                Sair
-            </button>
+            <button type="button" class="secondary" onclick="logoutAdmin()">Sair</button>
         </div>
 
         <div class="card">
-            <h2>Publicar atualização</h2>
-
+            <h2 id="editorTitle">Publicar atualização</h2>
+            <p id="editorHint" class="muted">Para uma nova versão, publique o arquivo correspondente à plataforma.</p>
             <form id="publishForm">
-
                 <label for="platform">Plataforma</label>
                 <select id="platform" name="platform" required>
                     <option value="android">Android (APK)</option>
@@ -465,331 +285,374 @@ button:disabled {
                 </select>
 
                 <label for="version">Versão</label>
-                <input
-                    id="version"
-                    name="version"
-                    placeholder="Ex.: 1.1.0"
-                    pattern="[0-9]+(\.[0-9]+)*"
-                    required
-                >
+                <input id="version" name="version" placeholder="Ex.: 1.1.0" pattern="[0-9]+(\.[0-9]+)*" required>
 
                 <label for="versionCode">Código da versão</label>
-                <input
-                    id="versionCode"
-                    name="version_code"
-                    type="number"
-                    min="1"
-                    step="1"
-                    required
-                >
+                <input id="versionCode" name="version_code" type="number" min="1" step="1" required>
 
                 <label for="releaseDate">Data de publicação</label>
-                <input
-                    id="releaseDate"
-                    name="release_date"
-                    type="date"
-                    required
-                >
+                <input id="releaseDate" name="release_date" type="date" required>
 
                 <label for="description">Novidades da versão</label>
-                <textarea
-                    id="description"
-                    name="description"
-                    placeholder="Descreva as alterações desta versão"
-                    required
-                ></textarea>
+                <textarea id="description" name="description" placeholder="Descreva as alterações desta versão" required></textarea>
 
                 <label class="checkbox">
-                    <input
-                        type="checkbox"
-                        id="mandatory"
-                        name="mandatory"
-                    >
+                    <input type="checkbox" id="mandatory" name="mandatory">
                     Atualização obrigatória
                 </label>
 
                 <label for="file">Arquivo de instalação</label>
-                <input
-                    id="file"
-                    name="file"
-                    type="file"
-                    accept=".apk"
-                    required
-                >
+                <input id="file" name="file" type="file" accept=".apk" required>
 
-                <button id="publishButton" type="submit">
-                    Publicar atualização
-                </button>
-
+                <button id="publishButton" type="submit">Publicar atualização</button>
+                <button id="cancelReplaceButton" type="button" class="secondary hidden" onclick="cancelReplace()">Cancelar substituição</button>
                 <p id="publishStatus" class="status"></p>
             </form>
         </div>
 
         <div class="card">
             <h2>Histórico de versões</h2>
-
-            <button
-                type="button"
-                class="secondary"
-                onclick="loadHistory()"
-            >
-                Atualizar histórico
-            </button>
-
-            <div id="history" style="margin-top:20px">
-                Carregando...
-            </div>
+            <button type="button" class="secondary" onclick="loadHistory()">Atualizar histórico</button>
+            <div id="history" style="margin-top:20px">Carregando...</div>
         </div>
-
     </section>
-</div>
+</main>
 
 <script>
-    const platformInput = document.getElementById("platform");
-    const fileInput = document.getElementById("file");
+const platformInput = document.getElementById("platform");
+const fileInput = document.getElementById("file");
+let editingRelease = null;
 
-    function escapeHtml(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]);
+document.getElementById("history").addEventListener("click", event => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const data = button.dataset;
+    if (data.action === "replace") {
+        startReplace(
+            data.platform,
+            data.version,
+            data.versionCode,
+            data.releaseDate,
+            data.description,
+            data.mandatory === "true"
+        );
+    } else if (data.action === "delete") {
+        deleteRelease(data.platform, data.version);
     }
+});
 
-    function updateFileType() {
-        const extension = platformInput.value === "android"
-            ? ".apk"
-            : ".exe";
+function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+}
 
-        fileInput.value = "";
-        fileInput.accept = extension;
-    }
+function updateFileType() {
+    const extension = platformInput.value === "android" ? ".apk" : ".exe";
+    fileInput.value = "";
+    fileInput.accept = extension;
+}
 
-    platformInput.addEventListener("change", updateFileType);
+platformInput.addEventListener("change", updateFileType);
 
-    function showDashboard() {
-        document.getElementById("loginCard").classList.add("hidden");
-        document.getElementById("dashboard").classList.remove("hidden");
-    }
+function showDashboard() {
+    document.getElementById("loginCard").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+}
 
-    function showLogin() {
-        document.getElementById("dashboard").classList.add("hidden");
-        document.getElementById("loginCard").classList.remove("hidden");
-    }
+function showLogin() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loginCard").classList.remove("hidden");
+}
 
-    async function connectAdmin(event) {
-        event.preventDefault();
+async function connectAdmin(event) {
+    event.preventDefault();
+    const status = document.getElementById("accessStatus");
+    const button = document.getElementById("loginButton");
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+    button.disabled = true;
+    status.textContent = "Verificando acesso...";
 
-        const status = document.getElementById("accessStatus");
-        const button = document.getElementById("loginButton");
-        const username = document.getElementById("username").value.trim();
-        const password = document.getElementById("password").value;
-
-        button.disabled = true;
-        status.textContent = "Verificando acesso...";
-
-        try {
-            const response = await fetch("/api/admin/login", {
-                method: "POST",
-                credentials: "same-origin",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ username, password })
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.detail || "Falha na autenticação.");
-            }
-
-            document.getElementById("password").value = "";
-            status.textContent = "Acesso autorizado.";
-            showDashboard();
-            await loadHistory();
-
-        } catch (error) {
-            status.textContent = "Erro: " + error.message;
-        } finally {
-            button.disabled = false;
-        }
-    }
-
-    async function logoutAdmin() {
-        try {
-            await fetch("/api/admin/logout", {
-                method: "POST",
-                credentials: "same-origin"
-            });
-        } finally {
-            showLogin();
-            document.getElementById("loginForm").reset();
-            document.getElementById("accessStatus").textContent =
-                "Sessão encerrada.";
-            document.getElementById("history").textContent = "";
-        }
-    }
-
-    async function restoreSession() {
-        try {
-            const response = await fetch("/api/admin/session", {
-                credentials: "same-origin"
-            });
-
-            if (!response.ok) {
-                showLogin();
-                return;
-            }
-
-            showDashboard();
-            await loadHistory();
-
-        } catch {
-            showLogin();
-        }
-    }
-
-    document.getElementById("loginForm")
-        .addEventListener("submit", connectAdmin);
-
-    document.getElementById("publishForm")
-        .addEventListener("submit", async event => {
-            event.preventDefault();
-
-            const form = event.currentTarget;
-            const button = document.getElementById("publishButton");
-            const status = document.getElementById("publishStatus");
-
-            const platform = platformInput.value;
-            const formData = new FormData(form);
-
-            formData.set(
-                "mandatory",
-                document.getElementById("mandatory").checked
-            );
-
-            button.disabled = true;
-            status.textContent = "Enviando arquivo...";
-
-            try {
-                const response = await fetch(
-                    `/api/admin/releases/${platform}`,
-                    {
-                        method: "POST",
-                        credentials: "same-origin",
-                        body: formData
-                    }
-                );
-
-                const result = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        result.detail
-                            ? JSON.stringify(result.detail)
-                            : "Falha na publicação."
-                    );
-                }
-
-                status.textContent =
-                    "Publicação concluída!\n" +
-                    "Versão: " + result.version + "\n" +
-                    "Arquivo: " + result.filename + "\n" +
-                    "SHA-256: " + result.sha256;
-
-                form.reset();
-                updateFileType();
-
-                await loadHistory();
-
-            } catch (error) {
-                status.textContent = "Erro: " + error.message;
-            } finally {
-                button.disabled = false;
-            }
+    try {
+        const response = await fetch("/api/admin/login", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password })
         });
-
-    async function loadHistory() {
-        const container = document.getElementById("history");
-
-        container.textContent = "Carregando histórico...";
-
-        try {
-            const response = await fetch("/api/releases", {
-                credentials: "same-origin"
-            });
-
-            if (response.status === 401) {
-                showLogin();
-                throw new Error("Sua sessão expirou. Entre novamente.");
-            }
-
-            if (!response.ok) {
-                throw new Error("Falha ao carregar histórico.");
-            }
-
-            const data = await response.json();
-
-            let html = "";
-
-            for (const platform of ["android", "windows"]) {
-                const releases = data[platform] || [];
-
-                html += `<h3>${platform.toUpperCase()}</h3>`;
-
-                if (releases.length === 0) {
-                    html += '<p class="muted">Nenhuma versão publicada.</p>';
-                    continue;
-                }
-
-                const ordered = [...releases].reverse();
-
-                for (const release of ordered) {
-                    const size = release.size_bytes
-                        ? (release.size_bytes / 1024 / 1024).toFixed(2) + " MB"
-                        : "Tamanho não registrado";
-
-                    html += `
-                        <div class="release">
-                            <span class="tag">v${escapeHtml(release.version)}</span>
-                            <p>${escapeHtml(release.description)}</p>
-                            <p class="muted">
-                                Data: ${escapeHtml(release.release_date)}
-                                <br>
-                                Arquivo: ${escapeHtml(release.filename)}
-                                <br>
-                                Tamanho: ${size}
-                            </p>
-                            <p class="muted">
-                                SHA-256:
-                                <small>${escapeHtml(release.sha256 || "Não disponível")}</small>
-                            </p>
-                            <a href="/api/download/${platform}/${encodeURIComponent(release.version)}"
-                               target="_blank">
-                                Baixar esta versão
-                            </a>
-                        </div>
-                    `;
-                }
-            }
-
-            container.innerHTML = html;
-
-        } catch (error) {
-            container.textContent = error.message;
-        }
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || "Falha na autenticação.");
+        document.getElementById("password").value = "";
+        status.textContent = "Acesso autorizado.";
+        showDashboard();
+        await loadHistory();
+    } catch (error) {
+        status.textContent = "Erro: " + error.message;
+    } finally {
+        button.disabled = false;
     }
+}
+
+async function logoutAdmin() {
+    try {
+        await fetch("/api/admin/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        });
+    } finally {
+        showLogin();
+        document.getElementById("loginForm").reset();
+        document.getElementById("accessStatus").textContent = "Sessão encerrada.";
+        document.getElementById("history").textContent = "";
+        cancelReplace();
+    }
+}
+
+async function restoreSession() {
+    try {
+        const response = await fetch("/api/admin/session", {
+            credentials: "same-origin"
+        });
+        if (!response.ok) {
+            showLogin();
+            return;
+        }
+        showDashboard();
+        await loadHistory();
+    } catch {
+        showLogin();
+    }
+}
+
+document.getElementById("loginForm").addEventListener("submit", connectAdmin);
+
+function cancelReplace() {
+    editingRelease = null;
+    const form = document.getElementById("publishForm");
+    form.reset();
+    platformInput.disabled = false;
+    document.getElementById("version").disabled = false;
+    document.getElementById("editorTitle").textContent = "Publicar atualização";
+    document.getElementById("editorHint").textContent =
+        "Para uma nova versão, publique o arquivo correspondente à plataforma.";
+    document.getElementById("publishButton").textContent = "Publicar atualização";
+    document.getElementById("cancelReplaceButton").classList.add("hidden");
+    updateFileType();
+}
+
+function startReplace(platform, version, versionCode, releaseDate, description, mandatory) {
+    editingRelease = { platform, version };
+    platformInput.value = platform;
+    platformInput.disabled = true;
+
+    document.getElementById("version").value = version;
+    document.getElementById("version").disabled = true;
+    document.getElementById("versionCode").value = versionCode || 1;
+    document.getElementById("releaseDate").value =
+        releaseDate || new Date().toISOString().slice(0, 10);
+    document.getElementById("description").value = description || "";
+    document.getElementById("mandatory").checked = Boolean(mandatory);
 
     updateFileType();
+    document.getElementById("editorTitle").textContent = "Substituir arquivo";
+    document.getElementById("editorHint").textContent =
+        `Substituindo o arquivo de ${platform.toUpperCase()} da versão ${version}. A versão não será alterada.`;
+    document.getElementById("publishButton").textContent = "Confirmar substituição";
+    document.getElementById("cancelReplaceButton").classList.remove("hidden");
+    document.getElementById("publishStatus").textContent =
+        "Selecione o novo arquivo para continuar.";
+    document.getElementById("publishForm").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
 
-    document.getElementById("releaseDate").value =
-        new Date().toISOString().slice(0, 10);
+document.getElementById("publishForm").addEventListener("submit", async event => {
+    event.preventDefault();
 
-    restoreSession();
+    const form = event.currentTarget;
+    const button = document.getElementById("publishButton");
+    const status = document.getElementById("publishStatus");
+    const platform = editingRelease ? editingRelease.platform : platformInput.value;
+    const formData = new FormData(form);
+
+    formData.set("mandatory", document.getElementById("mandatory").checked);
+
+    button.disabled = true;
+    status.textContent = editingRelease
+        ? "Enviando e substituindo o arquivo..."
+        : "Enviando arquivo...";
+
+    try {
+        const url = editingRelease
+            ? `/api/admin/releases/${platform}/${encodeURIComponent(editingRelease.version)}`
+            : `/api/admin/releases/${platform}`;
+
+        const response = await fetch(url, {
+            method: editingRelease ? "PUT" : "POST",
+            credentials: "same-origin",
+            body: formData
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.detail
+                ? (typeof result.detail === "string" ? result.detail : JSON.stringify(result.detail))
+                : "Falha na operação.");
+        }
+
+        if (result.status === "replaced") {
+            status.textContent =
+                "Arquivo substituído com sucesso!\n" +
+                "Versão: " + result.version + "\n" +
+                "Arquivo: " + result.filename + "\n" +
+                "SHA-256: " + result.sha256 +
+                (result.cleanup_pending
+                    ? "\nAtenção: o arquivo anterior não foi removido automaticamente do GitHub."
+                    : "");
+        } else {
+            status.textContent =
+                "Publicação concluída!\n" +
+                "Versão: " + result.version + "\n" +
+                "Arquivo: " + result.filename + "\n" +
+                "SHA-256: " + result.sha256;
+        }
+
+        editingRelease = null;
+        form.reset();
+        platformInput.disabled = false;
+        document.getElementById("version").disabled = false;
+        document.getElementById("editorTitle").textContent = "Publicar atualização";
+        document.getElementById("editorHint").textContent =
+            "Para uma nova versão, publique o arquivo correspondente à plataforma.";
+        button.textContent = "Publicar atualização";
+        document.getElementById("cancelReplaceButton").classList.add("hidden");
+        updateFileType();
+        await loadHistory();
+    } catch (error) {
+        status.textContent = "Erro: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+async function deleteRelease(platform, version) {
+    const confirmation = confirm(
+        `Excluir permanentemente ${platform.toUpperCase()} versão ${version}?\n\n` +
+        "O arquivo e a release correspondente serão removidos do GitHub. " +
+        "Esta ação não pode ser desfeita."
+    );
+    if (!confirmation) return;
+
+    try {
+        const response = await fetch(
+            `/api/admin/releases/${platform}/${encodeURIComponent(version)}`,
+            {
+                method: "DELETE",
+                credentials: "same-origin"
+            }
+        );
+
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.detail || "Falha ao excluir a versão.");
+        }
+
+        alert(
+            `Versão ${platform.toUpperCase()} ${version} excluída.` +
+            (result.tag_cleanup_pending
+                ? "\nA release foi removida, mas o GitHub não confirmou a remoção da tag."
+                : "")
+        );
+
+        await loadHistory();
+    } catch (error) {
+        alert("Erro: " + error.message);
+    }
+}
+
+async function loadHistory() {
+    const container = document.getElementById("history");
+    container.textContent = "Carregando histórico...";
+
+    try {
+        const response = await fetch("/api/releases", {
+            credentials: "same-origin"
+        });
+
+        if (response.status === 401) {
+            showLogin();
+            throw new Error("Sua sessão expirou. Entre novamente.");
+        }
+        if (!response.ok) throw new Error("Falha ao carregar histórico.");
+
+        const data = await response.json();
+        let html = "";
+
+        for (const platform of ["android", "windows"]) {
+            const releases = data[platform] || [];
+            html += `<h3>${platform.toUpperCase()}</h3>`;
+
+            if (releases.length === 0) {
+                html += '<p class="muted">Nenhuma versão publicada.</p>';
+                continue;
+            }
+
+            const ordered = [...releases].reverse();
+
+            for (const release of ordered) {
+                const version = String(release.version || "");
+                const size = release.size_bytes
+                    ? (release.size_bytes / 1024 / 1024).toFixed(2) + " MB"
+                    : "Tamanho não registrado";
+
+                const safePlatform = platform;
+
+                html += `
+                    <div class="release">
+                        <span class="tag">v${escapeHtml(version)}</span>
+                        <p>${escapeHtml(release.description)}</p>
+                        <p class="muted">
+                            Data: ${escapeHtml(release.release_date)}
+                            <br>Arquivo: ${escapeHtml(release.filename)}
+                            <br>Tamanho: ${escapeHtml(size)}
+                        </p>
+                        <p class="muted">
+                            SHA-256:
+                            <small>${escapeHtml(release.sha256 || "Não disponível")}</small>
+                        </p>
+                        <a href="/api/download/${safePlatform}/${encodeURIComponent(version)}"
+                           target="_blank" rel="noopener">Baixar esta versão</a>
+                        <div class="release-actions">
+                            <button type="button" class="secondary"
+                                data-action="replace"
+                                data-platform="${escapeHtml(safePlatform)}"
+                                data-version="${escapeHtml(version)}"
+                                data-version-code="${escapeHtml(release.version_code || 1)}"
+                                data-release-date="${escapeHtml(release.release_date || "")}"
+                                data-description="${escapeHtml(release.description || "")}"
+                                data-mandatory="${Boolean(release.mandatory)}">Substituir arquivo</button>
+                            <button type="button" class="danger-button"
+                                data-action="delete"
+                                data-platform="${escapeHtml(safePlatform)}"
+                                data-version="${escapeHtml(version)}">Excluir versão</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        container.innerHTML = html;
+    } catch (error) {
+        container.textContent = error.message;
+    }
+}
+
+updateFileType();
+document.getElementById("releaseDate").value = new Date().toISOString().slice(0, 10);
+restoreSession();
 </script>
-
 </body>
 </html>

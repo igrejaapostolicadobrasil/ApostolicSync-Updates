@@ -1,6 +1,6 @@
-
 import hashlib
 import re
+import uuid
 from pydantic import BaseModel
 from datetime import date
 from pathlib import Path
@@ -29,6 +29,8 @@ from server.github_releases import (
     GitHubReleaseError,
     list_releases as list_github_releases,
     publish_release as publish_github_release,
+    replace_release_asset as replace_github_release_asset,
+    delete_release_version as delete_github_release_version,
 )
 from server.auth import (
     COOKIE_NAME,
@@ -46,8 +48,6 @@ app = FastAPI(
     version=API_VERSION,
 )
 
-# GitHub Pages reads public release metadata from this API.
-# Keep browser access read-only and limited to the published site origin.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["https://igrejaapostolicadobrasil.github.io"],
@@ -67,6 +67,7 @@ ALLOWED_EXTENSIONS = {
 
 WEBSITE_DIR = Path(__file__).resolve().parent.parent / "website"
 
+
 @app.get("/assets/rounded-apostolicsync-icon.png", include_in_schema=False)
 def apostolicsync_logo_rounded():
     logo = WEBSITE_DIR / "assets" / "rounded-apostolicsync-icon.png"
@@ -81,7 +82,6 @@ def apostolicsync_logo():
     if not logo.is_file():
         raise HTTPException(404, "Logo não encontrada")
     return FileResponse(logo, media_type="image/jpeg")
-
 
 
 def version_to_tuple(version):
@@ -135,7 +135,6 @@ def validate_filename(filename, platform):
         )
 
 
-
 async def get_release(platform, version=None):
     try:
         releases = await list_github_releases()
@@ -169,20 +168,19 @@ async def get_release(platform, version=None):
 @app.get("/")
 def home():
     page = WEBSITE_DIR / "index.html"
-
     if not page.is_file():
         raise HTTPException(404, "Página inicial não encontrada")
-
     return FileResponse(page, media_type="text/html")
+
 
 @app.get("/admin", include_in_schema=False)
 def admin_panel():
     page = WEBSITE_DIR / "admin.html"
-
     if not page.is_file():
         raise HTTPException(404, "Painel administrativo não encontrado")
-
     return FileResponse(page, media_type="text/html")
+
+
 @app.post("/api/admin/login")
 def admin_login(data: AdminLogin, response: Response):
     from server.config import ADMIN_USERNAME, ADMIN_PASSWORD_HASH
@@ -204,7 +202,6 @@ def admin_login(data: AdminLogin, response: Response):
 
     session = create_session(data.username)
     response.set_cookie(value=session, **session_cookie_options())
-
     return {"authenticated": True}
 
 
@@ -230,13 +227,11 @@ def admin_logout(response: Response):
 @app.get("/downloads", include_in_schema=False)
 def downloads_page():
     page = WEBSITE_DIR / "downloads.html"
-
     if not page.is_file():
         raise HTTPException(
             status_code=404,
             detail="Página de downloads não encontrada",
         )
-
     return FileResponse(page, media_type="text/html")
 
 
@@ -244,10 +239,8 @@ def downloads_page():
 @app.get("/help.html", include_in_schema=False)
 def help_page():
     page = WEBSITE_DIR / "help.html"
-
     if not page.is_file():
         raise HTTPException(404, "Central de ajuda não encontrada")
-
     return FileResponse(page, media_type="text/html")
 
 
@@ -267,7 +260,6 @@ async def check_update(
         raise HTTPException(400, "Versão instalada inválida")
 
     release = await get_release(platform)
-
     latest_version = release["version"]
     update_available = compare_versions(
         latest_version,
@@ -302,7 +294,6 @@ async def check_update(
     }
 
 
-
 @app.get("/api/releases")
 async def list_releases():
     try:
@@ -322,7 +313,6 @@ async def list_releases():
     }
 
 
-
 @app.get("/api/download/{platform}")
 @app.get("/api/download/{platform}/{version}")
 async def download_update(platform: str, version: str = None):
@@ -337,11 +327,7 @@ async def download_update(platform: str, version: str = None):
     if not download_url.startswith("https://github.com/"):
         raise HTTPException(502, "URL pública de download inválida")
 
-    return RedirectResponse(
-        url=download_url,
-        status_code=307,
-    )
-
+    return RedirectResponse(url=download_url, status_code=307)
 
 
 @app.post("/api/admin/releases/{platform}")
@@ -371,16 +357,12 @@ async def publish_release(
     try:
         date.fromisoformat(release_date)
     except ValueError:
-        raise HTTPException(
-            400,
-            "Data deve estar no formato YYYY-MM-DD",
-        )
+        raise HTTPException(400, "Data deve estar no formato YYYY-MM-DD")
 
     if not description.strip():
         raise HTTPException(400, "Descrição obrigatória")
 
     extension = ALLOWED_EXTENSIONS[platform]
-
     if Path(file.filename or "").suffix.lower() != extension:
         raise HTTPException(400, f"Envie um arquivo {extension}")
 
@@ -416,29 +398,28 @@ async def publish_release(
                 "O código da versão deve ser superior ao anterior",
             )
 
-    filename = f"apostolicsync-{platform}-v{version}{extension}"
     digest = hashlib.sha256()
     total_size = 0
 
     try:
         while True:
             chunk = await file.read(1024 * 1024)
-
             if not chunk:
                 break
 
             total_size += len(chunk)
-
             if total_size > MAX_UPLOAD_SIZE:
                 raise HTTPException(
                     413,
                     "Arquivo ultrapassa o limite de 1 GB",
                 )
-
             digest.update(chunk)
 
         if total_size == 0:
             raise HTTPException(400, "Arquivo vazio")
+
+        sha256 = digest.hexdigest()
+        filename = f"apostolicsync-{platform}-v{version}{extension}"
 
         metadata = {
             "platform": platform,
@@ -447,13 +428,12 @@ async def publish_release(
             "release_date": release_date,
             "description": description.strip(),
             "filename": filename,
-            "sha256": digest.hexdigest(),
+            "sha256": sha256,
             "size_bytes": total_size,
             "mandatory": mandatory,
         }
 
         await file.seek(0)
-
         published = await publish_github_release(
             platform=platform,
             version=version,
@@ -469,24 +449,158 @@ async def publish_release(
             "platform": platform,
             "version": version,
             "filename": filename,
-            "sha256": metadata["sha256"],
+            "sha256": sha256,
             "size_bytes": total_size,
             "download_url": published["download_url"],
         }
 
     except HTTPException:
         raise
-
     except GitHubReleaseError as error:
         raise HTTPException(502, str(error))
-
     except Exception:
         raise HTTPException(
             500,
             "Falha ao publicar a atualização no GitHub",
         )
-
     finally:
         await file.close()
 
 
+@app.put("/api/admin/releases/{platform}/{version}")
+async def replace_release(
+    platform: str,
+    version: str,
+    version_code: int = Form(...),
+    release_date: str = Form(...),
+    description: str = Form(...),
+    mandatory: bool = Form(False),
+    file: UploadFile = File(...),
+    _: bool = Depends(require_admin),
+):
+    platform = platform.lower()
+
+    if platform not in PLATFORMS:
+        raise HTTPException(400, "Plataforma não suportada")
+
+    try:
+        version_to_tuple(version)
+    except ValueError:
+        raise HTTPException(400, "Formato de versão inválido")
+
+    if version_code < 1:
+        raise HTTPException(400, "Código da versão inválido")
+
+    try:
+        date.fromisoformat(release_date)
+    except ValueError:
+        raise HTTPException(400, "Data deve estar no formato YYYY-MM-DD")
+
+    if not description.strip():
+        raise HTTPException(400, "Descrição obrigatória")
+
+    extension = ALLOWED_EXTENSIONS[platform]
+    if Path(file.filename or "").suffix.lower() != extension:
+        raise HTTPException(400, f"Envie um arquivo {extension}")
+
+    existing = await get_release(platform, version)
+
+    if version_code != int(existing["version_code"]):
+        raise HTTPException(
+            400,
+            "A substituição deve manter o código da versão publicada",
+        )
+
+    digest = hashlib.sha256()
+    total_size = 0
+
+    try:
+        while True:
+            chunk = await file.read(1024 * 1024)
+            if not chunk:
+                break
+
+            total_size += len(chunk)
+            if total_size > MAX_UPLOAD_SIZE:
+                raise HTTPException(
+                    413,
+                    "Arquivo ultrapassa o limite de 1 GB",
+                )
+            digest.update(chunk)
+
+        if total_size == 0:
+            raise HTTPException(400, "Arquivo vazio")
+
+        sha256 = digest.hexdigest()
+        filename = (
+            f"apostolicsync-{platform}-v{version}-"
+            f"{sha256[:12]}-{uuid.uuid4().hex[:8]}{extension}"
+        )
+
+        metadata = {
+            "platform": platform,
+            "version": version,
+            "version_code": version_code,
+            "release_date": release_date,
+            "description": description.strip(),
+            "filename": filename,
+            "sha256": sha256,
+            "size_bytes": total_size,
+            "mandatory": mandatory,
+        }
+
+        await file.seek(0)
+        replaced = await replace_github_release_asset(
+            platform=platform,
+            version=version,
+            filename=filename,
+            metadata=metadata,
+            upload_file=file,
+            content_type=file.content_type or "application/octet-stream",
+            total_size=total_size,
+        )
+
+        return {
+            "status": "replaced",
+            "platform": platform,
+            "version": version,
+            "filename": filename,
+            "sha256": sha256,
+            "size_bytes": total_size,
+            "download_url": replaced["download_url"],
+            "cleanup_pending": replaced.get("cleanup_pending", False),
+        }
+
+    except HTTPException:
+        raise
+    except GitHubReleaseError as error:
+        raise HTTPException(502, str(error))
+    except Exception:
+        raise HTTPException(
+            500,
+            "Falha ao substituir o arquivo no GitHub",
+        )
+    finally:
+        await file.close()
+
+
+@app.delete("/api/admin/releases/{platform}/{version}")
+async def delete_release(
+    platform: str,
+    version: str,
+    _: bool = Depends(require_admin),
+):
+    platform = platform.lower()
+
+    if platform not in PLATFORMS:
+        raise HTTPException(400, "Plataforma não suportada")
+
+    try:
+        version_to_tuple(version)
+    except ValueError:
+        raise HTTPException(400, "Formato de versão inválido")
+
+    try:
+        return await delete_github_release_version(platform, version)
+    except GitHubReleaseError as error:
+        raise HTTPException(502, str(error))
