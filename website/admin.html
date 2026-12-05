@@ -20,14 +20,65 @@
 }
 
 body {
+    position: relative;
+    min-height: 100vh;
     margin: 0;
     padding: 0;
-    background: #000;
+    overflow-x: hidden;
+    background: #020403;
     color: #fff;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
+.ambient-layer {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,255,255,.008), transparent 24%, transparent 78%, rgba(255,255,255,.01));
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.ambient-layer::before,
+.ambient-layer::after {
+    position: absolute;
+    width: min(66vw, 760px);
+    height: min(62vh, 560px);
+    content: "";
+    filter: blur(52px);
+    opacity: .7;
+    will-change: transform, opacity;
+    background: radial-gradient(ellipse at center, rgba(61,190,104,.22) 0%, rgba(54,171,94,.12) 29%, rgba(43,134,75,.055) 52%, transparent 76%);
+    animation: ambient-pulse 5s ease-in-out infinite;
+}
+
+.ambient-layer::before {
+    top: -25vh;
+    left: -22vw;
+}
+
+.ambient-layer::after {
+    right: -22vw;
+    bottom: -26vh;
+    animation-delay: -2.5s;
+    background: radial-gradient(ellipse at center, rgba(61,190,104,.2) 0%, rgba(54,171,94,.11) 29%, rgba(43,134,75,.05) 52%, transparent 76%);
+}
+
+@keyframes ambient-pulse {
+    0%, 100% { opacity: .5; transform: scale(.96); }
+    50% { opacity: .88; transform: scale(1.035); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ambient-layer::before,
+    .ambient-layer::after { animation-duration: .01ms; animation-iteration-count: 1; }
+}
+
 .topbar {
+    position: relative;
+    z-index: 1;
     min-height: 78px;
     padding: 14px 8%;
     display: flex;
@@ -72,6 +123,8 @@ body {
 }
 
 .container {
+    position: relative;
+    z-index: 1;
     width: min(1040px, calc(100% - 40px));
     margin: 0 auto;
     padding-bottom: 70px;
@@ -144,9 +197,12 @@ body {
 .card {
     min-width: 0;
     padding: 25px;
-    background: linear-gradient(145deg, #101010, #080808);
-    border: 1px solid #292929;
+    background: linear-gradient(145deg, rgba(16,24,18,.82), rgba(7,11,8,.78));
+    border: 1px solid rgba(206,235,214,.13);
     border-radius: 16px;
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+    backdrop-filter: blur(22px) saturate(120%);
+    box-shadow: 0 24px 80px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
 }
 
 .card h2 {
@@ -337,6 +393,7 @@ button:disabled {
 </head>
 
 <body>
+<div class="ambient-layer" aria-hidden="true"></div>
 <header class="topbar">
     <a class="brand" href="/" aria-label="ApostolicSync - Início">
         <img src="assets/rounded-apostolicsync-icon.png" alt="">
@@ -344,8 +401,9 @@ button:disabled {
     </a>
 
     <nav aria-label="Navegação principal">
-        <a href="/">Início</a>
-        <a href="/downloads">Downloads</a>
+        <a href="index.html">Início</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="help.html">Ajuda</a>
     </nav>
 </header>
 

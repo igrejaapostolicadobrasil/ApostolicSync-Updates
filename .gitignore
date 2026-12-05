@@ -10,3 +10,6 @@ releases/android/*
 releases/windows/*
 !releases/android/.gitkeep
 !releases/windows/.gitkeep
+backups/
+*.backup*
+*.bak*

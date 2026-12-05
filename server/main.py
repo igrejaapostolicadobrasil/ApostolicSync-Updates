@@ -16,6 +16,7 @@ from fastapi import (
     Response,
 )
 from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 from server.config import (
     APP_NAME,
@@ -43,6 +44,15 @@ app = FastAPI(
     title=f"{APP_NAME} Updates",
     description="Servidor oficial de atualizações do ApostolicSync",
     version=API_VERSION,
+)
+
+# GitHub Pages reads public release metadata from this API.
+# Keep browser access read-only and limited to the published site origin.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://igrejaapostolicadobrasil.github.io"],
+    allow_methods=["GET", "HEAD"],
+    allow_headers=[],
 )
 
 PLATFORMS = {
@@ -216,6 +226,7 @@ def admin_logout(response: Response):
     return {"authenticated": False}
 
 
+@app.get("/downloads.html", include_in_schema=False)
 @app.get("/downloads", include_in_schema=False)
 def downloads_page():
     page = WEBSITE_DIR / "downloads.html"
@@ -228,6 +239,16 @@ def downloads_page():
 
     return FileResponse(page, media_type="text/html")
 
+
+@app.get("/help", include_in_schema=False)
+@app.get("/help.html", include_in_schema=False)
+def help_page():
+    page = WEBSITE_DIR / "help.html"
+
+    if not page.is_file():
+        raise HTTPException(404, "Central de ajuda não encontrada")
+
+    return FileResponse(page, media_type="text/html")
 
 
 @app.get("/api/updates/{platform}", response_model=UpdateResponse)

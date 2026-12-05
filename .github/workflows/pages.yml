@@ -8,6 +8,8 @@ on:
     paths:
       - "website/index.html"
       - "website/downloads.html"
+      - "website/help.html"
+      - "website/assets/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -37,6 +39,8 @@ jobs:
           mkdir -p _site
           cp website/index.html _site/index.html
           cp website/downloads.html _site/downloads.html
+          cp website/help.html _site/help.html
+          cp -R website/assets _site/assets
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

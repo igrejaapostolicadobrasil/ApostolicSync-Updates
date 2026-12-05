@@ -1,251 +1,629 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#000000">
-  
-  <meta name="description" content="ApostolicSync: sistema de envio e organização de músicas para igrejas.">
-  <title>ApostolicSync | Oficial</title>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020403">
+  <meta name="description" content="O ApostolicSync conecta os dispositivos da equipe para facilitar o envio e a organização de músicas durante os cultos.">
+  <title>ApostolicSync | Música e organização, em sincronismo</title>
+  <link rel="icon" type="image/png" href="assets/rounded-apostolicsync-icon.png">
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      color-scheme: dark;
+      --green: #50c878;
+      --green-bright: #78e99b;
+      --text: #f4f7f4;
+      --muted: #a4ada6;
+      --line: rgba(206, 235, 214, .13);
+      --glass: rgba(13, 20, 15, .72);
+      --page-width: 1120px;
     }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
+      position: relative;
+      isolation: isolate;
+      min-width: 320px;
       min-height: 100vh;
-      background: #000000;
-      color: #ffffff;
+      margin: 0;
+      overflow-x: hidden;
+      background: #020403;
+      color: var(--text);
       font-family: "Segoe UI", Arial, sans-serif;
     }
-
-    header {
+    .ambient-layer {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.008), transparent 24%, transparent 78%, rgba(255,255,255,.01));
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .ambient-layer::before, .ambient-layer::after {
+      position: absolute;
+      width: min(66vw, 760px);
+      height: min(62vh, 560px);
+      content: "";
+      filter: blur(52px);
+      opacity: .7;
+      will-change: transform, opacity;
+      background: radial-gradient(ellipse at center, rgba(61, 190, 104, .22) 0%, rgba(54, 171, 94, .12) 29%, rgba(43, 134, 75, .055) 52%, rgba(2, 4, 3, 0) 76%);
+      animation: ambient-pulse 5s ease-in-out infinite;
+    }
+    .ambient-layer::before { top: -25vh; left: -22vw; }
+    .ambient-layer::after {
+      right: -22vw;
+      bottom: -26vh;
+      animation-delay: -2.5s;
+      background: radial-gradient(ellipse at center, rgba(61, 190, 104, .2) 0%, rgba(54, 171, 94, .11) 29%, rgba(43, 134, 75, .05) 52%, rgba(2, 4, 3, 0) 76%);
+    }
+    @keyframes ambient-pulse {
+      0%, 100% { opacity: .5; transform: scale(.96); }
+      50% { opacity: .88; transform: scale(1.035); }
+    }
+    a { color: inherit; }
+    .topbar {
+      position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 22px 8%;
-      border-bottom: 1px solid #1b1b1b;
+      gap: 24px;
+      width: min(100% - 48px, var(--page-width));
+      min-height: 82px;
+      margin: auto;
+      border-bottom: 1px solid var(--line);
     }
-
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      color: #50c878;
-      font-size: 23px;
-      font-weight: bold;
+      gap: 11px;
+      color: var(--green-bright);
+      font-size: 21px;
+      font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
     }
-
     .brand img {
-      width: 42px;
-      height: 42px;
-      object-fit: cover;
-      border-radius:  50%;
-      border: 1px solid #285d3c;
-     width: 42px; height: 42px; object-fit: contain; display: block; flex-shrink: 0; }
-
+      display: block;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(80, 200, 120, .35);
+      border-radius: 50%;
+      object-fit: contain;
+    }
+    nav { display: flex; align-items: center; gap: 26px; }
     nav a {
-      margin-left: 22px;
-      color: #aaaaaa;
-      text-decoration: none;
+      color: #b0b8b1;
       font-size: 14px;
+      text-decoration: none;
+      transition: color .2s ease;
     }
-
-    nav a:hover {
-      color: #50c878;
-    }
-
+    nav a:hover, nav a:focus-visible { color: var(--green-bright); }
+    main { position: relative; z-index: 1; }
     .hero {
-      max-width: 1000px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+      align-items: center;
+      gap: 64px;
+      width: min(100% - 48px, var(--page-width));
       margin: auto;
-      padding: 110px 25px 90px;
-      text-align: center;
+      padding: 112px 0 96px;
     }
-
-    .tag {
-      display: inline-block;
-      padding: 8px 14px;
-      border: 1px solid #285d3c;
-      border-radius: 30px;
-      color: #50c878;
-      font-size: 12px;
-      letter-spacing: 1px;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border: 1px solid rgba(80, 200, 120, .32);
+      border-radius: 999px;
+      color: var(--green-bright);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
     }
-
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 14px rgba(80, 200, 120, .7);
+      content: "";
+    }
     h1 {
-      margin: 25px 0 18px;
-      font-size: clamp(38px, 7vw, 65px);
-      letter-spacing: -2px;
+      max-width: 690px;
+      margin: 24px 0 18px;
+      font-size: clamp(42px, 6.4vw, 72px);
+      line-height: 1.04;
+      letter-spacing: -2.8px;
     }
-
-    h1 span {
-      color: #50c878;
-    }
-
-    .subtitle {
-      max-width: 650px;
-      margin: auto;
-      color: #888888;
+    h1 span, .section-title span { color: var(--green-bright); }
+    .lead {
+      max-width: 620px;
+      margin: 0;
+      color: #b2bbb4;
       font-size: 17px;
       line-height: 1.8;
     }
-
-    .actions {
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--green); color: #07130b; }
+    .button-primary:hover { background: var(--green-bright); }
+    .button-secondary { border-color: var(--line); background: rgba(9, 14, 10, .5); color: var(--text); }
+    .button-secondary:hover { border-color: rgba(80, 200, 120, .55); }
+    .hero-card, .glass-card, .demo-card, .help-card {
+      border: 1px solid var(--line);
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      backdrop-filter: blur(22px) saturate(120%);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .24), inset 0 1px rgba(255,255,255,.035);
+    }
+    .hero-card { padding: 27px; border-radius: 22px; }
+    .hero-card-mark {
+      display: grid;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(80, 200, 120, .3);
+      border-radius: 16px;
+      background: rgba(80, 200, 120, .08);
+      color: var(--green-bright);
+      font-size: 25px;
+    }
+    .hero-card h2 { margin: 0 0 10px; font-size: 19px; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .sync-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      color: #dce8de;
+      font-size: 13px;
+    }
+    .sync-line::before, .sync-line::after {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(80, 200, 120, .55), transparent);
+      content: "";
+    }
+    .content-section {
+      width: min(100% - 48px, var(--page-width));
+      margin: 0 auto;
+      padding: 48px 0 86px;
+    }
+    .section-heading { max-width: 680px; margin: 0 auto 32px; text-align: center; }
+    .section-heading h2 {
+      margin: 15px 0 12px;
+      font-size: clamp(30px, 4vw, 44px);
+      letter-spacing: -1.4px;
+    }
+    .section-heading p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .platform-switch {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 35px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
-
-    .button {
-      display: inline-block;
-      padding: 15px 24px;
-      border-radius: 8px;
-      font-weight: bold;
-      text-decoration: none;
-      transition: 0.2s;
+    .platform-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(7, 11, 8, .72);
+      color: #b9c1bb;
+      font: inherit;
+      cursor: pointer;
+      transition: color .2s ease, border-color .2s ease, background .2s ease;
     }
-
-    .primary {
-      background: #50c878;
-      color: #101710;
+    .platform-option[aria-pressed="true"] {
+      border-color: rgba(80, 200, 120, .7);
+      background: rgba(80, 200, 120, .11);
+      color: var(--green-bright);
     }
-
-    .primary:hover {
-      background: #70df96;
-      transform: translateY(-2px);
+    .platform-option svg { width: 18px; height: 18px; fill: currentColor; }
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding: clamp(14px, 2.4vw, 28px);
+      border-radius: 22px;
     }
-
-    .secondary {
-      border: 1px solid #252525;
-      color: #e5e9ef;
-    }
-
-    .secondary:hover {
-      border-color: #50c878;
-      color: #50c878;
-    }
-
-    .features {
+    .demo-copy {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 25px 80px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      column-gap: 24px;
+      padding: 4px clamp(4px, 1vw, 12px) 0;
+      transition: opacity .32s ease, transform .32s ease;
     }
-
-    .feature {
-      padding: 25px;
-      border: 1px solid #292f3a;
-      border-radius: 12px;
-      background: #101010;
+    .demo-copy .eyebrow { grid-column: 1 / -1; align-self: flex-start; }
+    .demo-copy h3 { grid-column: 1; margin: 14px 0 8px; font-size: clamp(24px, 3vw, 34px); }
+    .demo-copy p { grid-column: 1; max-width: 76ch; min-height: 0; margin: 0; color: var(--muted); line-height: 1.7; }
+    .demo-visual {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      min-height: 0;
+      padding: 12px;
+      border: 1px solid rgba(220, 245, 226, .09);
+      border-radius: 15px;
+      background: #010201;
+      transition: opacity .32s ease, transform .32s ease;
     }
-
-    .feature h2 {
-      color: #50c878;
-      font-size: 18px;
+    .demo-window-bar { display: flex; align-items: center; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .demo-window-bar i { width: 7px; height: 7px; border-radius: 50%; background: #424842; }
+    .demo-window-bar span { margin-left: 7px; color: #7d867f; font-size: 11px; }
+    .demo-screenshot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      min-height: 0;
+      margin: 12px 0 0;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: #000;
     }
-
-    .feature p {
-      color: #888888;
-      font-size: 14px;
-      line-height: 1.7;
+    .demo-screenshot img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 6px;
+      background: #000;
+      object-fit: contain;
     }
-
+    .demo-card[data-demo-platform="android"] .demo-screenshot img { width: min(100%, 480px); }
+    .demo-screenshot figcaption { padding-top: 10px; color: #89928b; font-size: 12px; text-align: center; }
+    .demo-card.is-changing .demo-copy,
+    .demo-card.is-changing .demo-visual { opacity: 0; transform: translateY(8px); }
+    .carousel-controls { grid-column: 2; grid-row: 2 / 4; display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 0 2px; }
+    .carousel-controls button {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+      font-size: 19px;
+      cursor: pointer;
+    }
+    .carousel-controls button:hover { border-color: var(--green); color: var(--green-bright); }
+    .slide-count { min-width: 52px; color: #a1ada4; font-size: 12px; text-align: center; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+    .glass-card { padding: 22px; border-radius: 16px; }
+    .glass-card b { display: block; margin-bottom: 8px; color: var(--green-bright); font-size: 13px; }
+    .glass-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .help-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 28px;
+      border-radius: 17px;
+    }
+    .help-card h2 { margin: 0 0 7px; font-size: 19px; }
+    .help-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease var(--reveal-delay, 0ms), transform .65s ease var(--reveal-delay, 0ms);
+    }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
     footer {
-      padding: 25px;
-      border-top: 1px solid #1b1b1b;
-      color: #777777;
-      font-size: 13px;
+      position: relative;
+      z-index: 1;
+      padding: 26px 20px;
+      border-top: 1px solid var(--line);
+      color: #818b83;
+      font-size: 12px;
+      line-height: 1.8;
       text-align: center;
     }
-
-    @media (max-width: 550px) {
-      header {
-        padding: 20px;
-        flex-direction: column;
-        gap: 18px;
-      }
-
-      nav a {
-        margin: 0 9px;
-      }
-
-      .hero {
-        padding-top: 75px;
-      }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 78px 0 64px; }
+      .hero-card { max-width: 560px; }
+      .demo-copy { grid-template-columns: 1fr; row-gap: 0; padding: 4px; }
+      .demo-copy h3, .demo-copy p, .carousel-controls { grid-column: 1; }
+      .carousel-controls { grid-row: auto; justify-self: start; margin-top: 18px; }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .topbar { width: min(100% - 32px, var(--page-width)); min-height: 72px; }
+      .brand { font-size: 18px; }
+      .brand img { width: 36px; height: 36px; }
+      nav { gap: 14px; }
+      nav a { font-size: 12px; }
+      .hero, .content-section { width: min(100% - 32px, var(--page-width)); }
+      .hero { padding-top: 62px; }
+      h1 { font-size: clamp(39px, 12vw, 57px); letter-spacing: -1.8px; }
+      .lead { font-size: 15px; }
+      .platform-option { padding: 0 12px; font-size: 13px; }
+      .demo-card { padding: 12px; }
+      .demo-card { gap: 16px; }
+      .demo-visual { padding: 8px; }
+      .demo-window-bar { padding-bottom: 9px; }
+      .demo-screenshot { margin-top: 8px; }
+      .help-card { align-items: flex-start; flex-direction: column; padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
-
-<link rel="icon" type="image/png" href="/assets/rounded-apostolicsync-icon.png?v=2">
 </head>
-
 <body>
-
-<header>
-  <a class="brand" href="/" aria-label="ApostolicSync - Início"><img src="/assets/rounded-apostolicsync-icon.png" alt=""><span>ApostolicSync</span></a>
-
-  <nav>
-    <a href="/">Início</a>
-    <a href="/downloads">Downloads</a>
-    <a href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases"
-       target="_blank" rel="noopener noreferrer">Versões</a>
+<div class="ambient-layer" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="ApostolicSync - Início">
+    <img src="assets/rounded-apostolicsync-icon.png" alt="">
+    <span>ApostolicSync</span>
+  </a>
+  <nav aria-label="Navegação principal">
+    <a href="./">Início</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="help.html">Ajuda</a>
+    <a href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases" target="_blank" rel="noopener noreferrer">Versões</a>
   </nav>
 </header>
 
 <main>
   <section class="hero">
-    <span class="tag">PROJETO OFICIAL</span>
+    <div>
+      <span class="eyebrow">UM ECOSSISTEMA EM SINCRONISMO</span>
+      <h1>Música e organização,<br><span>em sincronismo</span></h1>
+      <p class="lead">O ApostolicSync é um projeto de código aberto desenvolvido para facilitar o envio e a organização de músicas durante os cultos, conectando os dispositivos da equipe de forma simples.</p>
+      <div class="actions">
+        <a class="button button-primary" href="downloads.html">Conheça os aplicativos</a>
+        <a class="button button-secondary" href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases" target="_blank" rel="noopener noreferrer">Histórico de versões</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="hero-card-mark" aria-hidden="true">↗</div>
+      <h2>Uma equipe conectada</h2>
+      <p>O tablet envia as músicas e o computador Windows recebe as solicitações para a equipe organizar o culto.</p>
+      <div class="sync-line">Android <span aria-hidden="true">↔</span> Windows</div>
+    </aside>
+  </section>
 
-    <h1>Música e organização,<br><span>em sincronismo.</span></h1>
+  <section class="content-section" id="demonstracao" aria-labelledby="demo-title">
+    <div class="section-heading">
+      <span class="eyebrow">VEJA COMO SE CONECTAM</span>
+      <h2 class="section-title" id="demo-title">O mesmo fluxo<br><span>Dois dispositivos</span></h2>
+      <p>Escolha uma plataforma para navegar pelas etapas do ecossistema que você deseja visualizar</p>
+    </div>
 
-    <p class="subtitle">
-      ApostolicSync é um projeto desenvolvido para facilitar
-      o envio e a organização de músicas durante os cultos,
-      conectando os dispositivos da equipe de forma simples.
-    </p>
+    <div class="platform-switch" role="group" aria-label="Selecionar plataforma da demonstração">
+      <button class="platform-option" type="button" data-platform="windows" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.8 10.6 3.6v7.8H2V4.8Zm9.8-1.4L22 2v9.4H11.8V3.4ZM2 12.6h8.6v7.8L2 19.2v-6.6Zm9.8 0H22V22l-10.2-1.4v-8Z"/></svg>
+        Windows
+      </button>
+      <button class="platform-option" type="button" data-platform="android" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 8.1 4.4 5.2l1-.6 1.8 3a11 11 0 0 1 9.6 0l1.8-3 1 .6-1.7 2.9a8.4 8.4 0 0 1 3.4 6.4H2.7a8.4 8.4 0 0 1 3.4-6.4Zm1.6 3.1a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6Zm8.6 0a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6ZM4 15h16v5a1 1 0 0 1-1 1h-1v-3h-1.5v3h-1.5v-3h-4v3H9.5v-3H8v3H7a1 1 0 0 1-1-1v-5Z"/></svg>
+        Android
+      </button>
+    </div>
 
-    <div class="actions">
-      <a class="button primary" href="/downloads">
-        Acessar downloads
-      </a>
+    <div class="demo-card" aria-live="polite">
+      <div class="demo-copy">
+        <span class="eyebrow" id="demo-step-label">TELA INICIAL</span>
+        <h3 id="demo-slide-title">Acompanhe o culto no painel</h3>
+        <p id="demo-slide-copy">A tela inicial reúne o estado do culto, a conexão e os controles da estação Windows.</p>
+        <div class="carousel-controls" aria-label="Controles da demonstração">
+          <button type="button" id="demo-previous" aria-label="Etapa anterior">‹</button>
+          <span class="slide-count" id="demo-slide-count">1 / 3</span>
+          <button type="button" id="demo-next" aria-label="Próxima etapa">›</button>
+        </div>
+      </div>
+      <div class="demo-visual">
+        <div class="demo-window-bar" aria-hidden="true"><i></i><i></i><i></i><span id="demo-platform-label">Demonstração Windows</span></div>
+        <figure class="demo-screenshot">
+          <img id="demo-screenshot" src="assets/windows-tela-inicial.png" alt="Tela inicial do ApostolicSync no Windows com painel de controle">
+          <figcaption id="demo-image-caption">Windows · Tela inicial</figcaption>
+        </figure>
+      </div>
+    </div>
 
-      <a class="button secondary"
-         href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases"
-         target="_blank" rel="noopener noreferrer">
-        Histórico de versões
-      </a>
+    <div class="steps" aria-label="Visão geral da sincronia">
+      <article class="glass-card"><b>01 · Envio</b><p>O responsável usa o Android para informar e enviar a música.</p></article>
+      <article class="glass-card"><b>02 · Recebimento</b><p>A equipe acompanha os pedidos recebidos no computador Windows.</p></article>
+      <article class="glass-card"><b>03 · Organização</b><p>O computador permanece como estação de controle do culto.</p></article>
     </div>
   </section>
 
-  <section class="features">
-
-
-    <article class="feature">
-      <h2>Atualizações</h2>
-      <p>
-        Consulte as versões oficiais e encontre os instaladores
-        disponíveis para cada plataforma.
-      </p>
-    </article>
+  <section class="content-section" aria-label="Central de ajuda">
+    <div class="help-card">
+      <div>
+        <h2>Precisa de uma orientação?</h2>
+        <p>Consulte os guias de instalação, conexão e solução de problemas.</p>
+      </div>
+      <a class="button button-secondary" href="help.html">Abrir central de ajuda</a>
+    </div>
   </section>
 </main>
 
 <footer>
-  ApostolicSync — Projeto de tecnologia para igrejas.
-  <br><br>
-  © 2026 ApostolicSync
+  ApostolicSync · Projeto de código aberto para música e organização em sincronismo.<br>
+  <a href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates" target="_blank" rel="noopener noreferrer">Código e versões no GitHub</a>
 </footer>
 
+<script>
+  const demoSlides = {
+    windows: [
+      {
+        eyebrow: "TELA INICIAL",
+        title: "Acompanhe o culto no painel",
+        copy: "A tela inicial reúne o estado do culto, a conexão e os controles da estação Windows.",
+        image: "assets/windows-tela-inicial.png",
+        alt: "Tela inicial do ApostolicSync no Windows com painel de controle",
+        caption: "Windows · Tela inicial"
+      },
+      {
+        eyebrow: "MÚSICAS RECEBIDAS",
+        title: "Veja as músicas recebidas",
+        copy: "Os pedidos enviados pelo tablet aparecem no painel do Windows para a equipe acompanhar.",
+        image: "assets/windows-musica-recebida.png",
+        alt: "Tela inicial do ApostolicSync no Windows mostrando músicas recebidas",
+        caption: "Windows · Músicas recebidas"
+      },
+      {
+        eyebrow: "HISTÓRICO",
+        title: "Consulte o histórico do culto",
+        copy: "A área de histórico mostra os cultos encerrados e as músicas registradas.",
+        image: "assets/windows-historico.png",
+        alt: "Histórico do ApostolicSync no Windows com culto e músicas registradas",
+        caption: "Windows · Histórico"
+      }
+    ],
+    android: [
+      {
+        eyebrow: "TELA INICIAL",
+        title: "Conecte o tablet à equipe",
+        copy: "Após estabelecer conexão, o aplicativo Android fica pronto para receber os dados da música.",
+        image: "assets/tablet-tela-inicial.png",
+        alt: "Tela inicial do ApostolicSync no Android conectado, pronta para enviar uma música",
+        caption: "Android · Tela inicial"
+      },
+      {
+        eyebrow: "ENVIO DE MÚSICA",
+        title: "Preencha os dados da música",
+        copy: "Informe a música e o autor e, se necessário, indique a segunda música do medley.",
+        image: "assets/tablet-musica.png",
+        alt: "Tela do ApostolicSync no Android com música, segundo título de medley e autor preenchidos",
+        caption: "Android · Música preenchida"
+      },
+      {
+        eyebrow: "CONFIRMAÇÃO",
+        title: "Confirme o envio",
+        copy: "Ao concluir o envio, o aplicativo mostra a confirmação na tela.",
+        image: "assets/tablet-musica-enviada.png",
+        alt: "Tela do ApostolicSync no Android mostrando Enviado com sucesso",
+        caption: "Android · Música enviada"
+      }
+    ]
+  };
+  let demoPlatform = "windows";
+  let demoSlide = 0;
+  let renderRevision = 0;
+  const demoCard = document.querySelector(".demo-card");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function renderDemo(withFade = false) {
+    const slides = demoSlides[demoPlatform];
+    const slide = slides[demoSlide];
+    const revision = ++renderRevision;
+
+    const applySlide = () => {
+      if (revision !== renderRevision) return;
+      demoCard.dataset.demoPlatform = demoPlatform;
+      document.querySelectorAll("[data-platform]").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.platform === demoPlatform));
+      });
+      document.getElementById("demo-platform-label").textContent = "Demonstração " + (demoPlatform === "windows" ? "Windows" : "Android");
+      const screenshot = document.getElementById("demo-screenshot");
+      screenshot.src = slide.image;
+      screenshot.alt = slide.alt;
+      document.getElementById("demo-image-caption").textContent = slide.caption;
+      document.getElementById("demo-step-label").textContent = slide.eyebrow;
+      document.getElementById("demo-slide-title").textContent = slide.title;
+      document.getElementById("demo-slide-copy").textContent = slide.copy;
+      document.getElementById("demo-slide-count").textContent = (demoSlide + 1) + " / " + slides.length;
+    };
+
+    if (!withFade || reduceMotion.matches) {
+      demoCard.classList.remove("is-changing");
+      applySlide();
+      return;
+    }
+
+    demoCard.classList.add("is-changing");
+    const nextImage = new Image();
+    let swapStarted = false;
+    const fadeAndSwap = () => {
+      if (swapStarted) return;
+      swapStarted = true;
+      window.setTimeout(() => {
+        if (revision !== renderRevision) return;
+        applySlide();
+        window.requestAnimationFrame(() => demoCard.classList.remove("is-changing"));
+      }, 160);
+    };
+    nextImage.onload = fadeAndSwap;
+    nextImage.onerror = fadeAndSwap;
+    nextImage.src = slide.image;
+    if (nextImage.complete) fadeAndSwap();
+  }
+
+  let autoAdvanceTimer;
+  function restartAutoAdvance() {
+    window.clearInterval(autoAdvanceTimer);
+    if (reduceMotion.matches) return;
+    autoAdvanceTimer = window.setInterval(() => {
+      if (document.hidden) return;
+      demoSlide = (demoSlide + 1) % demoSlides[demoPlatform].length;
+      renderDemo(true);
+    }, 10000);
+  }
+
+  document.querySelectorAll("[data-platform]").forEach(button => button.addEventListener("click", () => {
+    demoPlatform = button.dataset.platform;
+    demoSlide = 0;
+    renderDemo(true);
+    restartAutoAdvance();
+  }));
+  document.getElementById("demo-previous").addEventListener("click", () => {
+    demoSlide = (demoSlide + demoSlides[demoPlatform].length - 1) % demoSlides[demoPlatform].length;
+    renderDemo(true);
+    restartAutoAdvance();
+  });
+  document.getElementById("demo-next").addEventListener("click", () => {
+    demoSlide = (demoSlide + 1) % demoSlides[demoPlatform].length;
+    renderDemo(true);
+    restartAutoAdvance();
+  });
+  renderDemo();
+  restartAutoAdvance();
+
+  if (!reduceMotion.matches && "IntersectionObserver" in window) {
+    const revealTargets = document.querySelectorAll(
+      ".hero h1, .hero .lead, .hero .actions, .hero-card, .section-heading > *, .platform-switch, .demo-copy, .demo-visual, .steps > *, .help-card"
+    );
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -32px 0px" });
+
+    revealTargets.forEach((element, index) => {
+      element.classList.add("scroll-reveal");
+      element.style.setProperty("--reveal-delay", Math.min(index % 4, 3) * 70 + "ms");
+      revealObserver.observe(element);
+    });
+  }
+</script>
 </body>
 </html>
-
-
-
-

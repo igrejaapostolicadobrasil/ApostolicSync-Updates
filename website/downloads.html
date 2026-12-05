@@ -1,477 +1,395 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#000000">
-  
-    <meta name="description" content="Baixe as versões oficiais do ApostolicSync para Android e Windows.">
-    <title>Downloads | ApostolicSync</title>
-    <style>
-        * { box-sizing: border-box; }
-        :root {
-            color-scheme: dark;
-            --green: #50c878;
-            --green-light: #70df96;
-            --muted: #929292;
-            --line: #252525;
-            --panel: #0c0c0c;
-        }
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: #000000;
-            color: #ffffff;
-            font-family: "Segoe UI", Arial, sans-serif;
-        }
-        a { color: inherit; }
-        .topbar {
-            min-height: 78px;
-            padding: 14px max(6%, calc((100% - 1120px) / 2));
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 22px;
-            border-bottom: 1px solid #1b1b1b;
-        }
-        .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--green);
-            font-size: 21px;
-            font-weight: 700;
-            text-decoration: none;
-            white-space: nowrap;
-        }
-        .brand img {
-            width: 42px;
-            height: 42px;
-            object-fit: cover;
-            border-radius:  50%;
-            border: 1px solid #285d3c;
-         width: 42px; height: 42px; object-fit: contain; display: block; flex-shrink: 0; }
-        nav { display: flex; gap: 24px; }
-        nav a {
-            color: #999999;
-            font-size: 14px;
-            text-decoration: none;
-            transition: color .2s;
-        }
-        nav a:hover, nav a.active { color: var(--green); }
-        main {
-            width: min(100% - 40px, 1040px);
-            margin: 0 auto;
-        }
-        .hero {
-            padding: 76px 0 42px;
-            text-align: center;
-        }
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            padding: 8px 13px;
-            border: 1px solid #285d3c;
-            border-radius: 30px;
-            color: var(--green);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-        }
-        .eyebrow::before {
-            content: "";
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--green);
-            box-shadow: 0 0 12px #50c87888;
-        }
-        h1 {
-            margin: 22px 0 14px;
-            font-size: clamp(34px, 6vw, 54px);
-            letter-spacing: -1.8px;
-            line-height: 1.1;
-        }
-        h1 span { color: var(--green); }
-        .intro {
-            max-width: 610px;
-            margin: 0 auto;
-            color: var(--muted);
-            font-size: 16px;
-            line-height: 1.8;
-        }
-        .section-heading {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            margin: 20px 0;
-        }
-        .section-heading h2 {
-            margin: 0;
-            font-size: 19px;
-        }
-        .section-heading p {
-            margin: 0;
-            color: #777;
-            font-size: 12px;
-        }
-        #downloads {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            padding-bottom: 30px;
-        }
-        .card {
-            min-width: 0;
-            padding: 25px;
-            background: linear-gradient(145deg, #101010, #080808);
-            border: 1px solid #292929;
-            border-radius: 16px;
-            transition: border-color .2s, transform .2s;
-        }
-        .card:hover {
-            border-color: #3c7650;
-            transform: translateY(-3px);
-        }
-        .card-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 22px;
-        }
-        .card.recommended {
-            border: 1px solid #50c878;
-            box-shadow: 0 0 22px rgba(80, 200, 120, .10);
-        }
-        .recommendation-badge {
-            display: inline-block;
-            width: fit-content;
-            margin: -8px 0 18px;
-            padding: 7px 11px;
-            border: 1px solid #285d3c;
-            border-radius: 20px;
-            color: #50c878;
-            background: rgba(80, 200, 120, .08);
-            font-size: 11px;
-            font-weight: 700;
-        }
-        .platform {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .platform-icon {
-            width: 44px;
-            height: 44px;
-            display: grid;
-            place-items: center;
-            border: 1px solid #285d3c;
-            border-radius: 12px;
-            color: var(--green);
-            font-size: 20px;
-            font-weight: 700;
-        }
-        .platform h2 { margin: 0; font-size: 19px; }
-        .platform small {
-            display: block;
-            margin-top: 4px;
-            color: #858585;
-            font-size: 12px;
-        }
-        .version {
-            padding: 7px 10px;
-            border: 1px solid #285d3c;
-            border-radius: 20px;
-            color: var(--green);
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
-        .description {
-            min-height: 48px;
-            margin: 0 0 20px;
-            color: #b0b0b0;
-            font-size: 14px;
-            line-height: 1.7;
-            overflow-wrap: anywhere;
-        }
-        .details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            padding: 15px 0;
-            border-top: 1px solid #242424;
-            border-bottom: 1px solid #242424;
-        }
-        .detail-label {
-            display: block;
-            margin-bottom: 5px;
-            color: #777;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: .7px;
-        }
-        .detail-value {
-            color: #dedede;
-            font-size: 13px;
-            overflow-wrap: anywhere;
-        }
-        .hash-block { margin-top: 16px; }
-        .hash {
-            margin: 6px 0 0;
-            padding: 10px;
-            background: #050505;
-            border: 1px solid #202020;
-            border-radius: 8px;
-            color: #999;
-            font-family: Consolas, monospace;
-            font-size: 11px;
-            line-height: 1.6;
-            overflow-wrap: anywhere;
-        }
-        .download {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            width: 100%;
-            margin-top: 20px;
-            padding: 14px 18px;
-            border-radius: 9px;
-            background: var(--green);
-            color: #07130b;
-            font-size: 14px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: background .2s, transform .2s;
-        }
-        .download:hover {
-            background: var(--green-light);
-            transform: translateY(-1px);
-        }
-        .download::after { content: "↓"; font-size: 18px; }
-        #status {
-            margin: 0 0 18px;
-            padding: 13px 16px;
-            border: 1px solid #252525;
-            border-radius: 9px;
-            background: #090909;
-            color: #999;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-        #status.error {
-            border-color: #633333;
-            color: #f0a0a0;
-        }
-        #status.success { color: var(--green); }
-        .empty {
-            grid-column: 1 / -1;
-            padding: 35px 20px;
-            border: 1px dashed #333;
-            border-radius: 14px;
-            color: #999;
-            text-align: center;
-            line-height: 1.7;
-        }
-        footer {
-            margin-top: 35px;
-            padding: 28px 15px;
-            border-top: 1px solid #1b1b1b;
-            color: #777;
-            font-size: 12px;
-            line-height: 1.8;
-            text-align: center;
-        }
-        @media (max-width: 700px) {
-            .topbar { padding: 14px 20px; }
-            #downloads { grid-template-columns: 1fr; }
-            .hero { padding-top: 58px; }
-        }
-        @media (max-width: 480px) {
-            .topbar { flex-direction: column; gap: 14px; }
-            nav { gap: 20px; }
-            main { width: min(100% - 28px, 1040px); }
-            .card { padding: 19px; }
-            .section-heading { align-items: flex-start; flex-direction: column; }
-            .version { font-size: 11px; }
-        }
-    </style>
-
-<link rel="icon" type="image/png" href="/assets/rounded-apostolicsync-icon.png?v=2">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020403">
+  <meta name="description" content="Baixe os aplicativos ApostolicSync e consulte os tutoriais de instalação para Android e Windows.">
+  <title>Downloads | ApostolicSync</title>
+  <link rel="icon" type="image/png" href="assets/rounded-apostolicsync-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --green: #50c878;
+      --green-light: #78e99b;
+      --muted: #a4ada6;
+      --line: rgba(206, 235, 214, .13);
+      --glass: rgba(13, 20, 15, .74);
+      --width: 1000px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      position: relative;
+      isolation: isolate;
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background: #020403;
+      color: #f4f7f4;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .ambient-layer {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,.008), transparent 24%, transparent 78%, rgba(255,255,255,.01));
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+    .ambient-layer::before, .ambient-layer::after {
+      position: absolute;
+      width: min(66vw, 760px);
+      height: min(62vh, 560px);
+      content: "";
+      filter: blur(52px);
+      opacity: .7;
+      will-change: transform, opacity;
+      background: radial-gradient(ellipse at center, rgba(61,190,104,.22) 0%, rgba(54,171,94,.12) 29%, rgba(43,134,75,.055) 52%, transparent 76%);
+      animation: ambient-pulse 5s ease-in-out infinite;
+    }
+    .ambient-layer::before { top: -25vh; left: -22vw; }
+    .ambient-layer::after {
+      right: -22vw;
+      bottom: -26vh;
+      animation-delay: -2.5s;
+      background: radial-gradient(ellipse at center, rgba(61,190,104,.2) 0%, rgba(54,171,94,.11) 29%, rgba(43,134,75,.05) 52%, transparent 76%);
+    }
+    @keyframes ambient-pulse {
+      0%, 100% { opacity: .5; transform: scale(.96); }
+      50% { opacity: .88; transform: scale(1.035); }
+    }
+    a { color: inherit; }
+    .topbar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      width: min(100% - 48px, 1120px);
+      min-height: 80px;
+      margin: auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--green-light); font-size: 20px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .brand img { display: block; width: 40px; height: 40px; border: 1px solid rgba(80,200,120,.35); border-radius: 50%; object-fit: contain; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: #aeb7b0; font-size: 14px; text-decoration: none; }
+    nav a:hover, nav a.active { color: var(--green-light); }
+    main { position: relative; z-index: 1; width: min(100% - 48px, var(--width)); margin: auto; }
+    .hero { padding: 74px 0 32px; text-align: center; }
+    .eyebrow { display: inline-block; padding: 8px 13px; border: 1px solid rgba(80,200,120,.32); border-radius: 999px; color: var(--green-light); font-size: 11px; font-weight: 700; letter-spacing: 1.35px; }
+    h1 { margin: 20px 0 12px; font-size: clamp(36px, 6vw, 56px); line-height: 1.08; letter-spacing: -2px; }
+    h1 span { color: var(--green-light); }
+    .intro { max-width: 640px; margin: auto; color: var(--muted); line-height: 1.75; }
+    .selector-wrap { display: flex; justify-content: center; margin: 20px 0 16px; }
+    .platform-switch { display: inline-flex; gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 13px; background: rgba(4,8,5,.68); }
+    .platform-option { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 136px; min-height: 46px; padding: 0 15px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #aeb7b0; font: inherit; font-size: 14px; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .platform-option[aria-pressed="true"] { border-color: rgba(80,200,120,.48); background: rgba(80,200,120,.11); color: var(--green-light); }
+    .platform-option svg { width: 19px; height: 19px; fill: currentColor; }
+    #status { min-height: 25px; margin: 0 0 12px; color: #94a096; font-size: 13px; text-align: center; }
+    #status.error { color: #f2a6a6; }
+    .download-card, .tutorial-card, .help-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--glass);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      backdrop-filter: blur(22px) saturate(120%);
+      box-shadow: 0 24px 80px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.035);
+    }
+    .download-card { max-width: 700px; margin: auto; padding: 27px; }
+    .release-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 17px; }
+    .platform-title { display: flex; align-items: center; gap: 13px; }
+    .platform-logo { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid rgba(80,200,120,.31); border-radius: 14px; background: rgba(80,200,120,.08); color: var(--green-light); }
+    .platform-logo svg { width: 26px; height: 26px; fill: currentColor; }
+    .platform-title h2 { margin: 0; font-size: 20px; }
+    .platform-title small { display: block; margin-top: 4px; color: #909b92; font-size: 12px; }
+    .version { padding: 7px 10px; border: 1px solid rgba(80,200,120,.27); border-radius: 999px; color: var(--green-light); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .description { margin: 0 0 20px; color: #b5beb7; font-size: 14px; line-height: 1.7; }
+    .details { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .detail-label { display: block; margin-bottom: 6px; color: #88938a; font-size: 10px; letter-spacing: .8px; text-transform: uppercase; }
+    .detail-value { color: #dfe6e0; font-size: 13px; overflow-wrap: anywhere; }
+    .hash-block { margin-top: 15px; }
+    .hash { margin: 7px 0 0; padding: 10px; border: 1px solid rgba(206,235,214,.09); border-radius: 8px; background: rgba(0,0,0,.22); color: #a4ada6; font: 11px/1.65 Consolas, monospace; overflow-wrap: anywhere; }
+    .download-link { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; margin-top: 20px; border-radius: 10px; background: var(--green); color: #07130b; font-size: 14px; font-weight: 800; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .download-link:hover { transform: translateY(-1px); background: var(--green-light); }
+    .download-link::after { content: "↓"; font-size: 19px; }
+    .empty { padding: 28px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); line-height: 1.7; text-align: center; }
+    .help-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 22px auto 70px; padding: 19px 22px; border: 1px solid rgba(206,235,214,.1); border-radius: 14px; background: rgba(10,15,11,.5); }
+    .help-row p { margin: 0; color: var(--muted); font-size: 13px; }
+    .text-link { color: var(--green-light); text-decoration: none; white-space: nowrap; }
+    .text-link:hover { text-decoration: underline; }
+    .tutorial { margin: 35px auto 70px; scroll-margin-top: 24px; }
+    .tutorial-card { padding: 27px; }
+    .tutorial h2 { margin: 0 0 8px; font-size: 24px; }
+    .tutorial-intro { margin: 0 0 22px; color: var(--muted); line-height: 1.65; }
+    .tutorial-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 24px; align-items: start; }
+    .tutorial ol { margin: 0; padding-left: 21px; }
+    .tutorial li { margin: 0 0 14px; padding-left: 5px; color: #c8d0c9; line-height: 1.65; }
+    .media-slot { display: grid; min-height: 190px; place-content: center; padding: 22px; border: 1px dashed rgba(115,188,136,.3); border-radius: 13px; color: #c9d3cb; text-align: center; }
+    .media-slot strong { color: var(--green-light); font-size: 13px; }
+    .media-slot span { margin-top: 8px; color: #8e9a90; font-size: 12px; line-height: 1.6; }
+    .connection-note { margin: 18px 0 0; padding: 15px 17px; border-left: 2px solid var(--green); border-radius: 0 9px 9px 0; background: rgba(80,200,120,.055); color: #b6c0b8; font-size: 13px; line-height: 1.7; }
+    .download-thanks { position: fixed; z-index: 20; inset: 0; display: grid; place-content: center; padding: 24px; background: rgba(1,3,2,.97); text-align: center; -webkit-backdrop-filter: blur(25px); backdrop-filter: blur(25px); }
+    .download-thanks::before { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 48%, rgba(56,170,94,.18), transparent 56%); content: ""; }
+    .download-thanks h2 { margin: 0; font-size: clamp(32px, 7vw, 58px); letter-spacing: -1.7px; }
+    .download-thanks p { margin: 14px 0 0; color: #a9b4ab; }
+    footer { position: relative; z-index: 1; padding: 25px 16px; border-top: 1px solid var(--line); color: #7f8981; font-size: 12px; text-align: center; }
+    @media (max-width: 650px) {
+      .topbar { width: min(100% - 32px, 1120px); flex-direction: column; justify-content: center; gap: 13px; padding: 15px 0; }
+      nav { gap: 18px; }
+      nav a { font-size: 13px; }
+      main { width: min(100% - 32px, var(--width)); }
+      .hero { padding-top: 55px; }
+      .download-card, .tutorial-card { padding: 20px; }
+      .tutorial-grid { grid-template-columns: 1fr; }
+      .help-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .platform-option { min-width: 0; padding: 0 12px; }
+      .download-card, .tutorial-card { padding: 16px; }
+      .release-head { align-items: flex-start; }
+      .details { grid-template-columns: 1fr 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
+<div class="ambient-layer" aria-hidden="true"></div>
 <header class="topbar">
-    <a class="brand" href="/" aria-label="ApostolicSync - Início">
-        <img src="/assets/rounded-apostolicsync-icon.png" alt="">
-        <span>ApostolicSync</span>
-    </a>
-    <nav>
-        <a href="/">Início</a>
-        <a class="active" href="/downloads">Downloads</a>
-        <a href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases" target="_blank" rel="noopener noreferrer">Versões</a>
-    </nav>
+  <a class="brand" href="./" aria-label="ApostolicSync - Início">
+    <img src="assets/rounded-apostolicsync-icon.png" alt="">
+    <span>ApostolicSync</span>
+  </a>
+  <nav aria-label="Navegação principal">
+    <a href="./">Início</a>
+    <a class="active" href="downloads.html">Downloads</a>
+    <a href="help.html">Ajuda</a>
+  </nav>
 </header>
 
 <main>
-    <section class="hero">
-        <span class="eyebrow">CENTRAL OFICIAL DE DOWNLOADS</span>
-        <h1>Suas ferramentas.<br><span>Sempre atualizadas.</span></h1>
-        <p class="intro">
-            Encontre aqui as versões oficiais do ApostolicSync para cada plataforma.
-            Consulte os detalhes de cada publicação e baixe os arquivos disponibilizados.
-        </p>
-    </section>
+  <section class="hero">
+    <span class="eyebrow">CENTRAL OFICIAL DE DOWNLOADS</span>
+    <h1>Escolha sua plataforma.<br><span>Baixe e comece.</span></h1>
+    <p class="intro">Encontre a versão oficial do ApostolicSync para seu dispositivo. A plataforma é selecionada automaticamente quando possível e pode ser trocada a qualquer momento.</p>
+  </section>
 
-    <div class="section-heading">
-        <h2>Versões disponíveis</h2>
-        <p>Distribuição oficial ApostolicSync</p>
+  <div class="selector-wrap">
+    <div class="platform-switch" role="group" aria-label="Selecionar plataforma para download">
+      <button class="platform-option" type="button" data-platform="windows" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.8 10.6 3.6v7.8H2V4.8Zm9.8-1.4L22 2v9.4H11.8V3.4ZM2 12.6h8.6v7.8L2 19.2v-6.6Zm9.8 0H22V22l-10.2-1.4v-8Z"/></svg> Windows
+      </button>
+      <button class="platform-option" type="button" data-platform="android" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.1 8.1 4.4 5.2l1-.6 1.8 3a11 11 0 0 1 9.6 0l1.8-3 1 .6-1.7 2.9a8.4 8.4 0 0 1 3.4 6.4H2.7a8.4 8.4 0 0 1 3.4-6.4Zm1.6 3.1a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6Zm8.6 0a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6ZM4 15h16v5a1 1 0 0 1-1 1h-1v-3h-1.5v3h-1.5v-3h-4v3H9.5v-3H8v3H7a1 1 0 0 1-1-1v-5Z"/></svg> Android
+      </button>
     </div>
+  </div>
 
-    <div id="status">Consultando versões disponíveis...</div>
-    <section id="downloads" aria-live="polite"></section>
+  <p id="status" role="status" aria-live="polite">Consultando versões oficiais...</p>
+  <section id="download-release" aria-live="polite"></section>
+
+  <section id="install-tutorial" class="tutorial" hidden tabindex="-1" aria-labelledby="tutorial-title">
+    <div class="tutorial-card">
+      <span class="eyebrow">PRÓXIMOS PASSOS</span>
+      <h2 id="tutorial-title">Tutorial de instalação</h2>
+      <p class="tutorial-intro" id="tutorial-intro"></p>
+      <div class="tutorial-grid">
+        <ol id="tutorial-steps"></ol>
+        <div class="media-slot" role="img" aria-label="Espaço reservado para imagem real do tutorial">
+          <strong id="tutorial-media-title">Imagem do tutorial</strong>
+          <span id="tutorial-media-note">Espaço reservado para uma captura ou demonstração real do processo.</span>
+        </div>
+      </div>
+      <p class="connection-note"><strong>Conexão entre dispositivos:</strong> conecte os dois aplicativos à internet e use o Windows como estação de controle. O Android é usado para enviar as músicas. <a class="text-link" href="help.html#conexao">Ver guia de conexão</a></p>
+    </div>
+  </section>
+
+  <aside class="help-row">
+    <p>Precisa de ajuda para instalar ou conectar os dispositivos?</p>
+    <a class="text-link" href="help.html">Abrir tutoriais e solução de problemas →</a>
+  </aside>
 </main>
 
-<footer>
-    ApostolicSync — Música e organização, em sincronismo.
-    <br>© 2026 ApostolicSync
-</footer>
+<section id="download-thanks" class="download-thanks" hidden role="dialog" aria-modal="true" aria-labelledby="thanks-title">
+  <div>
+    <h2 id="thanks-title">Agradecemos pelo download!</h2>
+    <p>O tutorial de instalação será exibido em instantes.</p>
+  </div>
+</section>
+
+<footer>ApostolicSync · Downloads oficiais · <a href="https://github.com/igrejaapostolicadobrasil/ApostolicSync-Updates/releases" target="_blank" rel="noopener noreferrer">Histórico de versões</a></footer>
 
 <script>
-    function compareVersions(a, b) {
-        const first = String(a || "0").split(".").map(Number);
-        const second = String(b || "0").split(".").map(Number);
-        const length = Math.max(first.length, second.length);
+  const API_BASE = location.hostname === "igrejaapostolicadobrasil.github.io"
+    ? "https://apostolicsync-api.onrender.com"
+    : "";
+  const platformNames = { windows: "Windows", android: "Android" };
+  const platformDetails = {
+    windows: {
+      appKind: "Aplicativo para computador",
+      package: "EXE",
+      intro: "Baixe e abra o instalador do ApostolicSync no computador Windows.",
+      media: "Captura real da instalação no Windows",
+      steps: [
+        "Inicie o download pelo botão abaixo e aguarde o arquivo .exe terminar de baixar.",
+        "Abra o arquivo baixado para iniciar a instalação do ApostolicSync.",
+        "Quando a instalação terminar, abra o aplicativo pelo atalho criado pelo instalador."
+      ]
+    },
+    android: {
+      appKind: "Aplicativo móvel",
+      package: "APK",
+      intro: "Baixe o APK e instale o ApostolicSync no tablet ou celular Android.",
+      media: "Captura real da instalação no Android",
+      steps: [
+        "Inicie o download pelo botão abaixo e aguarde o arquivo .apk terminar de baixar.",
+        "Abra o APK baixado. Se o Android solicitar, permita a instalação para o aplicativo usado para abrir o arquivo.",
+        "Confirme a instalação e abra o ApostolicSync quando ela terminar."
+      ]
+    }
+  };
 
-        for (let i = 0; i < length; i++) {
-            const x = first[i] || 0;
-            const y = second[i] || 0;
-            if (x !== y) return x - y;
-        }
-        return 0;
+  function detectPlatform() {
+    const ua = navigator.userAgent || "";
+    const platform = navigator.userAgentData?.platform || navigator.platform || "";
+    if (/Android/i.test(ua)) return "android";
+    if (/Windows/i.test(platform) || /Windows NT/i.test(ua)) return "windows";
+    return "windows";
+  }
+
+  function makeElement(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function platformIcon(platform) {
+    const wrap = makeElement("div", "platform-logo");
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML = platform === "windows"
+      ? '<svg viewBox="0 0 24 24"><path d="M2 4.8 10.6 3.6v7.8H2V4.8Zm9.8-1.4L22 2v9.4H11.8V3.4ZM2 12.6h8.6v7.8L2 19.2v-6.6Zm9.8 0H22V22l-10.2-1.4v-8Z"/></svg>'
+      : '<svg viewBox="0 0 24 24"><path d="M6.1 8.1 4.4 5.2l1-.6 1.8 3a11 11 0 0 1 9.6 0l1.8-3 1 .6-1.7 2.9a8.4 8.4 0 0 1 3.4 6.4H2.7a8.4 8.4 0 0 1 3.4-6.4Zm1.6 3.1a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6Zm8.6 0a.8.8 0 1 0 0-1.6.8.8 0 0 0 0 1.6ZM4 15h16v5a1 1 0 0 1-1 1h-1v-3h-1.5v3h-1.5v-3h-4v3H9.5v-3H8v3H7a1 1 0 0 1-1-1v-5Z"/></svg>';
+    return wrap;
+  }
+
+  let selectedPlatform = detectPlatform();
+  let releaseData = null;
+  let thanksTimer = null;
+
+  function selectPlatform(platform) {
+    selectedPlatform = platform;
+    document.querySelectorAll("[data-platform]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.platform === platform));
+    });
+    renderSelectedRelease();
+    renderTutorial(platform);
+  }
+
+  function renderSelectedRelease() {
+    const container = document.getElementById("download-release");
+    container.replaceChildren();
+    if (!releaseData) return;
+    const releases = releaseData[selectedPlatform] || [];
+    if (!releases.length) {
+      const empty = makeElement("div", "empty", "Ainda não há uma versão publicada para " + platformNames[selectedPlatform] + ".");
+      container.appendChild(empty);
+      return;
     }
 
-    function createElement(tag, className, text) {
-        const element = document.createElement(tag);
-        if (className) element.className = className;
-        if (text !== undefined && text !== null) element.textContent = text;
-        return element;
+    const release = [...releases].sort((a, b) => compareVersions(b.version, a.version))[0];
+    const info = platformDetails[selectedPlatform];
+    const card = makeElement("article", "download-card");
+    const head = makeElement("div", "release-head");
+    const title = makeElement("div", "platform-title");
+    title.append(platformIcon(selectedPlatform));
+    const titleText = document.createElement("div");
+    titleText.append(makeElement("h2", "", platformNames[selectedPlatform]), makeElement("small", "", info.appKind));
+    title.appendChild(titleText);
+    head.append(title, makeElement("span", "version", "Versão " + release.version));
+    card.append(head);
+    card.appendChild(makeElement("p", "description", release.description || "Versão oficial do ApostolicSync."));
+
+    const details = makeElement("div", "details");
+    const date = document.createElement("div");
+    date.append(makeElement("span", "detail-label", "Publicado em"), makeElement("span", "detail-value", release.release_date || "Não informado"));
+    const size = document.createElement("div");
+    size.append(makeElement("span", "detail-label", "Tamanho"), makeElement("span", "detail-value", release.size_bytes ? (release.size_bytes / 1024 / 1024).toFixed(2) + " MB" : "Não informado"));
+    details.append(date, size);
+    card.appendChild(details);
+
+    const hash = makeElement("div", "hash-block");
+    hash.append(makeElement("span", "detail-label", "Verificação SHA-256"), makeElement("p", "hash", release.sha256 || "Não informado"));
+    card.appendChild(hash);
+
+    const link = makeElement("a", "download-link", "Baixar " + info.package);
+    link.href = API_BASE + "/api/download/" + selectedPlatform + "/" + encodeURIComponent(release.version);
+    link.addEventListener("click", () => startDownloadFlow(selectedPlatform));
+    card.appendChild(link);
+    container.appendChild(card);
+  }
+
+  function compareVersions(a, b) {
+    const left = String(a || "0").split(".").map(Number);
+    const right = String(b || "0").split(".").map(Number);
+    for (let i = 0; i < Math.max(left.length, right.length); i++) {
+      const delta = (left[i] || 0) - (right[i] || 0);
+      if (delta) return delta;
     }
+    return 0;
+  }
 
-    function detectPlatform() {
-        const ua = navigator.userAgent || "";
-        const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  function renderTutorial(platform) {
+    const details = platformDetails[platform];
+    document.getElementById("tutorial-title").textContent = "Instalar o ApostolicSync no " + platformNames[platform];
+    document.getElementById("tutorial-intro").textContent = details.intro;
+    document.getElementById("tutorial-media-title").textContent = details.media;
+    document.getElementById("tutorial-media-note").textContent = "Espaço reservado para uma imagem real do processo. A captura será adicionada quando estiver disponível.";
+    const list = document.getElementById("tutorial-steps");
+    list.replaceChildren();
+    details.steps.forEach(step => list.appendChild(makeElement("li", "", step)));
+  }
 
-        if (/Android/i.test(ua)) return "android";
-        if (/Windows/i.test(platform) || /Windows NT/i.test(ua)) return "windows";
+  function startDownloadFlow(platform) {
+    const overlay = document.getElementById("download-thanks");
+    const tutorial = document.getElementById("install-tutorial");
+    tutorial.hidden = true;
+    overlay.hidden = false;
+    clearTimeout(thanksTimer);
+    thanksTimer = setTimeout(() => {
+      overlay.hidden = true;
+      tutorial.hidden = false;
+      tutorial.scrollIntoView({ behavior: "smooth", block: "start" });
+      tutorial.focus({ preventScroll: true });
+    }, 5000);
+  }
 
-        return null;
+  async function loadReleases() {
+    const status = document.getElementById("status");
+    try {
+      const response = await fetch(API_BASE + "/api/releases");
+      if (!response.ok) throw new Error("Não foi possível consultar as versões agora. Tente novamente mais tarde.");
+      releaseData = await response.json();
+      status.textContent = "";
+      renderSelectedRelease();
+      renderTutorial(selectedPlatform);
+    } catch (error) {
+      status.textContent = error.message || "Ocorreu um erro ao consultar as versões.";
+      status.className = "error";
     }
+  }
 
-    const detectedPlatform = detectPlatform();
-
-    function showRelease(container, platform, release) {
-        const isAndroid = platform === "android";
-        const recommended = platform === detectedPlatform;
-        const card = createElement("article", recommended ? "card recommended" : "card");
-
-        const top = createElement("div", "card-top");
-        const platformInfo = createElement("div", "platform");
-        const platformIcon = createElement("div", "platform-icon", isAndroid ? "A" : "W");
-        const platformText = document.createElement("div");
-        platformText.appendChild(createElement("h2", "", isAndroid ? "Android" : "Windows"));
-        platformText.appendChild(createElement("small", "", isAndroid ? "Aplicativo móvel" : "Aplicativo para computador"));
-        platformInfo.append(platformIcon, platformText);
-        top.appendChild(platformInfo);
-        top.appendChild(createElement("span", "version", "Versão " + release.version));
-        card.appendChild(top);
-
-        if (recommended) {
-            card.appendChild(createElement(
-                "div",
-                "recommendation-badge",
-                "Recomendado para seu dispositivo"
-            ));
-        }
-
-        card.appendChild(createElement(
-            "p",
-            "description",
-            release.description || "Versão oficial do ApostolicSync."
-        ));
-
-        const details = createElement("div", "details");
-        const dateInfo = createElement("div", "");
-        dateInfo.appendChild(createElement("span", "detail-label", "Publicado em"));
-        dateInfo.appendChild(createElement("span", "detail-value", release.release_date || "Não informado"));
-        const sizeInfo = createElement("div", "");
-        sizeInfo.appendChild(createElement("span", "detail-label", "Tamanho"));
-        const size = release.size_bytes
-            ? (release.size_bytes / 1024 / 1024).toFixed(2) + " MB"
-            : "Não informado";
-        sizeInfo.appendChild(createElement("span", "detail-value", size));
-        details.append(dateInfo, sizeInfo);
-        card.appendChild(details);
-
-        const hashBlock = createElement("div", "hash-block");
-        hashBlock.appendChild(createElement("span", "detail-label", "Verificação SHA-256"));
-        hashBlock.appendChild(createElement("p", "hash", release.sha256 || "Não informado"));
-        card.appendChild(hashBlock);
-
-        const link = createElement("a", "download", isAndroid ? "Baixar APK" : "Baixar Windows");
-        link.href = "/api/download/" + platform + "/" + encodeURIComponent(release.version);
-        card.appendChild(link);
-
-        container.appendChild(card);
-    }
-
-    async function loadDownloads() {
-        const status = document.getElementById("status");
-        const container = document.getElementById("downloads");
-
-        try {
-            const response = await fetch("/api/releases");
-            if (!response.ok) {
-                throw new Error("Não foi possível consultar as versões. Tente novamente mais tarde.");
-            }
-
-            const data = await response.json();
-            let available = 0;
-
-            for (const platform of ["android", "windows"]) {
-                const releases = Array.isArray(data[platform]) ? data[platform] : [];
-                if (releases.length === 0) continue;
-
-                releases.sort((a, b) => compareVersions(b.version, a.version));
-                showRelease(container, platform, releases[0]);
-                available++;
-            }
-
-            if (available === 0) {
-                status.textContent = "Nenhuma versão disponível no momento. Volte mais tarde para consultar novas publicações.";
-                container.appendChild(createElement("div", "empty", "Ainda não há instaladores publicados para download."));
-            } else {
-                status.textContent = detectedPlatform === "android"
-                    ? "Detectamos Android. O download APK está destacado."
-                    : detectedPlatform === "windows"
-                        ? "Detectamos Windows. O download para computador está destacado."
-                        : "Versões oficiais disponíveis para download.";
-                status.className = "success";
-            }
-        } catch (error) {
-            status.textContent = error.message || "Ocorreu um erro ao consultar as versões.";
-            status.className = "error";
-        }
-    }
-
-    loadDownloads();
+  document.querySelectorAll("[data-platform]").forEach(button => {
+    button.addEventListener("click", () => selectPlatform(button.dataset.platform));
+  });
+  selectPlatform(selectedPlatform);
+  loadReleases();
 </script>
 </body>
 </html>
-
-
-
-
